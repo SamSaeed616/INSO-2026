@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../features/auth/auth.dart';
 import '../../features/dashboard/dashboard_page.dart';
+import '../../features/virtual_lab/lab_page.dart';
 import '../../features/student_shared/shell/app_shell.dart';
 import '../../features/student_shared/shell/command_palette.dart';
 import '../../features/student_shared/student_widgets.dart';
@@ -105,8 +106,9 @@ final routerProvider = Provider<GoRouter>((ref) {
         ),
         routes: [
           _public('/app', (_, _) => const DashboardPage()),
-          for (final destination in destinations.skip(1))
+          for (final destination in destinations.skip(1).where((d) => d.path != '/app/lab'))
             _public(destination.path, (context, state) => _pending(context, state, destination)),
+          _public('/app/lab', (_, state) => LabPage(initialTab: int.tryParse(state.uri.queryParameters['tab'] ?? '') ?? 0)),
           _public('/app/learn/:slug', (context, state) => _pending(context, state, destinations[1])),
           _public('/app/problems/:slug', (context, state) => _pending(context, state, destinations[2])),
         ],
