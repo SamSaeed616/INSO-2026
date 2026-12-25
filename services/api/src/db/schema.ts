@@ -4,6 +4,7 @@ import {
   index,
   integer,
   jsonb,
+  pgSequence,
   pgTable,
   text,
   timestamp,
@@ -18,6 +19,7 @@ export const users = pgTable('users', {
   email: text('email').notNull(),
   name: text('name').notNull(),
   passwordHash: text('password_hash').notNull(),
+  googleSubject: text('google_subject'),
   role: text('role').notNull().default('STUDENT'),
   locale: text('locale').notNull().default('en'),
   theme: text('theme').notNull().default('system'),
@@ -31,7 +33,7 @@ export const users = pgTable('users', {
   aiVisionOptIn: boolean('ai_vision_opt_in').notNull().default(false),
   createdAt: ts('created_at'),
   updatedAt: ts('updated_at'),
-}, (t) => [uniqueIndex('users_email_uq').on(t.email)]);
+}, (t) => [uniqueIndex('users_email_uq').on(t.email), uniqueIndex('users_google_subject_uq').on(t.googleSubject)]);
 
 export const sessions = pgTable('sessions', {
   id: uuid('id').primaryKey().defaultRandom(),
@@ -308,9 +310,11 @@ export const ingestionRuns = pgTable('ingestion_runs', {
   createdAt: ts('created_at'),
 });
 
+export const supportTicketSequence = pgSequence('support_ticket_number_seq');
+
 export const supportTickets = pgTable('support_tickets', {
   id: uuid('id').primaryKey().defaultRandom(),
-  trackingCode: text('tracking_code').notNull(),
+  trackingCode: text('tracking_code').notNull().default(sql`'INSO-' || to_char(nextval('support_ticket_number_seq'), 'FM9999999999999990000')`),
   userId: uuid('user_id'),
   name: text('name').notNull(),
   email: text('email').notNull(),

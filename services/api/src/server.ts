@@ -14,15 +14,18 @@ import { HttpError } from './lib/http.js';
 import { createSlidingWindow } from './lib/security.js';
 import { createStorage, storageStatus } from './lib/storage.js';
 import { authRoutes } from './routes/auth.js';
+import { googleRoutes } from './routes/google.js';
 import { importRoutes } from './routes/import.js';
+import { publicRoutes } from './routes/public.js';
+import { supportRoutes } from './routes/support.js';
 
 export async function buildServer() {
   const app = Fastify({ logger: { level: env.NODE_ENV === 'test' ? 'silent' : 'info' }, disableRequestLogging: true, bodyLimit: 512 * 1024, requestTimeout: 30_000 });
   const origins = new Set([...env.allowedOrigins, new URL(env.APP_BASE_URL).origin]);
   const storage = createStorage();
   await app.register(helmet, { frameguard: { action: 'deny' }, referrerPolicy: { policy: 'strict-origin-when-cross-origin' }, strictTransportSecurity: env.isProd, crossOriginResourcePolicy: { policy: 'same-site' } });
-  await app.register(cookie);
-  await app.register(cors, { credentials: true, origin: (origin, done) => done(null, Boolean(origin && origins.has(origin))), methods: ['GET', 'HEAD', 'POST', 'PATCH', 'DELETE', 'OPTIONS'], allowedHeaders: ['Content-Type', 'Authorization'] });
+  await app.register(cookie, { secret: env.SESSION_SECRET });
+  await app.register(cors, { credentials: true, origin: (origin, done) => done(null, Boolean(origin && origins.has(origin))), methods: ['GET', 'HEAD', 'POST', 'PATCH', 'DELETE', 'OPTIONS'], allowedHeaders: ['Content-Type', 'Authorization'], exposedHeaders: ['Retry-After'] });
   await app.register(multipart, { limits: { fileSize: 5 * 1024 * 1024, files: 1, fields: 12, parts: 13 } });
   const limits = [
     { matches: /^\/api\/auth(?:\/|$)/, limiter: createSlidingWindow(30, 60_000) },
@@ -33,11 +36,12 @@ export async function buildServer() {
     const path = request.url.split('?')[0] ?? '';
     const unsafe = !['GET', 'HEAD', 'OPTIONS'].includes(request.method);
     if (path.startsWith('/api/auth/')) reply.header('Cache-Control', 'no-store');
-    if (!unsafe) return;
-    const origin = request.headers.origin;
-    if ((origin && !origins.has(origin)) || (!origin && request.cookies[SESSION_COOKIE] && !request.headers.authorization)) {
-      throw new HttpError(403, 'ORIGIN_FORBIDDEN');
-    }
+    if (unsafe) {
+      const origin = request.headers.origin;
+      if ((origin && !origins.has(origin)) || (!origin && request.cookies[SESSION_COOKIE] && !request.headers.authorization)) {
+        throw new HttpError(403, 'ORIGIN_FORBIDDEN');
+      }
+    } else if (!['/api/auth/google/start', '/api/auth/google/callback'].includes(path)) return;
     for (const rule of limits) {
       if (!rule.matches.test(path)) continue;
       const result = rule.limiter.hit(request.ip);
@@ -80,7 +84,10 @@ export async function buildServer() {
     if (!useThumb && asset.mime === 'image/svg+xml') reply.header('Content-Security-Policy', "sandbox; default-src 'none'; style-src 'unsafe-inline'");
     return reply.type(useThumb ? 'image/webp' : asset.mime).header('Cache-Control', 'public, max-age=86400').send(bytes);
   });
+  await app.register(publicRoutes, { prefix: '/api' });
+  await app.register(supportRoutes, { prefix: '/api', storage });
   await app.register(authRoutes, { prefix: '/api/auth' });
+  await app.register(googleRoutes, { prefix: '/api/auth' });
   await app.register(importRoutes, { prefix: '/api/admin', storage });
   return app;
 }

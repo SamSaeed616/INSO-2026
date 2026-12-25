@@ -20,6 +20,7 @@
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.750.0",
+    "@fastify/busboy": "^3.2.7",
     "@fastify/cookie": "^11.0.2",
     "@fastify/cors": "^10.0.2",
     "@fastify/helmet": "^13.0.1",
@@ -28,6 +29,7 @@
     "dotenv": "^16.4.7",
     "drizzle-orm": "^0.38.4",
     "fastify": "^5.2.1",
+    "google-auth-library": "^10.9.1",
     "katex": "^0.16.21",
     "nodemailer": "^6.10.0",
     "postgres": "^3.4.5",
