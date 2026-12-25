@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/config/app_config.dart';
 import '../../core/l10n/locale.dart';
+import '../ai_assistant/ai_redact_mask.dart';
 import 'auth_controller.dart';
 import 'auth_layout.dart';
 import 'auth_pages.dart';
@@ -144,13 +145,15 @@ class _WorkspacePageState extends ConsumerState<WorkspacePage> {
                                 style: theme.textTheme.headlineMedium,
                               ),
                               const SizedBox(height: 12),
-                              Text(
-                                tr(
-                                  context,
-                                  'Welcome, ${session.user.name}.',
-                                  'مرحبًا، ${session.user.name}.',
+                              AiRedactMask(
+                                child: Text(
+                                  tr(
+                                    context,
+                                    'Welcome, ${session.user.name}.',
+                                    'مرحبًا، ${session.user.name}.',
+                                  ),
+                                  style: theme.textTheme.bodyLarge,
                                 ),
-                                style: theme.textTheme.bodyLarge,
                               ),
                             ],
                           ),

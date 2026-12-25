@@ -13,6 +13,7 @@ import { SESSION_COOKIE } from './lib/auth.js';
 import { HttpError } from './lib/http.js';
 import { createSlidingWindow } from './lib/security.js';
 import { createStorage, storageStatus } from './lib/storage.js';
+import { aiRoutes } from './routes/ai.js';
 import { authRoutes } from './routes/auth.js';
 import { googleRoutes } from './routes/google.js';
 import { importRoutes } from './routes/import.js';
@@ -86,6 +87,7 @@ export async function buildServer() {
   });
   await app.register(publicRoutes, { prefix: '/api' });
   await app.register(supportRoutes, { prefix: '/api', storage });
+  await app.register(aiRoutes, { prefix: '/api' });
   await app.register(authRoutes, { prefix: '/api/auth' });
   await app.register(googleRoutes, { prefix: '/api/auth' });
   await app.register(importRoutes, { prefix: '/api/admin', storage });
