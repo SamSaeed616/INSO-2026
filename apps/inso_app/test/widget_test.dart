@@ -1,30 +1,29 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:inso_app/main.dart';
+import 'package:flutter_math_fork/flutter_math.dart';
+import 'package:inso_app/core/widgets/smart_math_text.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
-
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
-
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
-  });
+  for (final direction in TextDirection.values) {
+    testWidgets('isotope math remains LTR inside $direction prose', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: Directionality(
+              textDirection: direction,
+              child: const SmartMathText(
+                r'اليورانيوم $^{235}_{92}\text{U}$ uranium',
+              ),
+            ),
+          ),
+        ),
+      );
+      final formula = find.byType(Math);
+      expect(formula, findsOneWidget);
+      expect(Directionality.of(tester.element(formula)), TextDirection.ltr);
+      expect(tester.takeException(), isNull);
+    });
+  }
 }
