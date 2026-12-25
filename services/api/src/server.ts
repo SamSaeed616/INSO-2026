@@ -13,6 +13,8 @@ import { SESSION_COOKIE } from './lib/auth.js';
 import { HttpError } from './lib/http.js';
 import { createSlidingWindow } from './lib/security.js';
 import { createStorage, storageStatus } from './lib/storage.js';
+import { adminRoutes } from './routes/admin.js';
+import { adminOpsRoutes } from './routes/admin-ops.js';
 import { aiRoutes } from './routes/ai.js';
 import { authRoutes } from './routes/auth.js';
 import { googleRoutes } from './routes/google.js';
@@ -37,7 +39,7 @@ export async function buildServer() {
   app.addHook('onRequest', async (request, reply) => {
     const path = request.url.split('?')[0] ?? '';
     const unsafe = !['GET', 'HEAD', 'OPTIONS'].includes(request.method);
-    if (path.startsWith('/api/auth/')) reply.header('Cache-Control', 'no-store');
+    if (path.startsWith('/api/auth/') || path.startsWith('/api/admin/')) reply.header('Cache-Control', 'no-store');
     if (unsafe) {
       const origin = request.headers.origin;
       if ((origin && !origins.has(origin)) || (!origin && request.cookies[SESSION_COOKIE] && !request.headers.authorization)) {
@@ -92,6 +94,8 @@ export async function buildServer() {
   await app.register(aiRoutes, { prefix: '/api' });
   await app.register(authRoutes, { prefix: '/api/auth' });
   await app.register(googleRoutes, { prefix: '/api/auth' });
+  await app.register(adminRoutes, { prefix: '/api/admin', storage });
+  await app.register(adminOpsRoutes, { prefix: '/api/admin' });
   await app.register(importRoutes, { prefix: '/api/admin', storage });
   return app;
 }
