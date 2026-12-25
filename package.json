@@ -1,0 +1,32 @@
+{
+  "name": "inso-platform",
+  "private": true,
+  "version": "1.0.0",
+  "description": "INSO Forge — bilingual nuclear-science preparation platform",
+  "scripts": {
+    "dev": "npm run dev --prefix services/api",
+    "api:dev": "npm run dev --prefix services/api",
+    "api:build": "npm run build --prefix services/api",
+    "api:start": "npm run start --prefix services/api",
+    "db:generate": "npm run db:generate --prefix services/api",
+    "db:migrate": "npm run db:migrate --prefix services/api",
+    "db:seed:admin": "npm run db:seed:admin --prefix services/api",
+    "content:schemas": "npm run content:schemas --prefix services/api",
+    "content:new-pack": "npm run content:new-pack --prefix services/api --",
+    "content:validate": "npm run content:validate --prefix services/api --",
+    "content:sync": "npm run content:sync --prefix services/api --",
+    "test": "npm run test --prefix services/api",
+    "typecheck": "npm run typecheck --prefix services/api",
+    "lint": "npm run lint --prefix services/api",
+    "flutter:get": "cd apps/inso_app && flutter pub get",
+    "flutter:analyze": "cd apps/inso_app && dart analyze",
+    "flutter:test": "cd apps/inso_app && flutter test",
+    "flutter:build:web": "cd apps/inso_app && flutter build web --release"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "services/api"
+  ]
+}

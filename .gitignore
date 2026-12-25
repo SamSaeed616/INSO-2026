@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+storage/uploads/
+*.log
+coverage/
+.DS_Store
+apps/inso_app/.dart_tool/
+apps/inso_app/build/
+apps/inso_app/.flutter-plugins-dependencies
+apps/inso_app/android/.gradle/
+apps/inso_app/ios/Pods/
+.idea/
+.vscode/
+*.iml
