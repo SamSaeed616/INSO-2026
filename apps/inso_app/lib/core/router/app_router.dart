@@ -1,6 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../features/admin/admin_api.dart';
+import '../../features/admin/admin_billing_page.dart';
+import '../../features/admin/admin_content_pages.dart';
+import '../../features/admin/admin_import_page.dart';
+import '../../features/admin/admin_media_page.dart';
+import '../../features/admin/admin_ops_pages.dart';
+import '../../features/admin/admin_overview_page.dart';
+import '../../features/admin/admin_shell.dart';
+import '../../features/admin/admin_system_pages.dart';
 import '../../features/auth/auth.dart';
 import '../../features/dashboard/dashboard_page.dart';
 import '../../features/account/settings_page.dart';
@@ -127,7 +136,24 @@ final routerProvider = Provider<GoRouter>((ref) {
           _public('/app/settings', (_, _) => const SettingsPage()),
         ],
       ),
-      _public('/admin', (_, _) => const _WorkspaceGate(admin: true)),
+      ShellRoute(
+        builder: (context, state, child) => _WorkspaceGate(admin: true,
+          child: AdminShell(path: state.uri.path, child: child)),
+        routes: [
+          _public('/admin', (_, _) => const AdminOverviewPage()),
+          _public('/admin/import', (_, _) => const AdminImportPage()),
+          for (final resource in [AdminResource.syllabus, AdminResource.lessons, AdminResource.problems, AdminResource.exams])
+            _public('/admin/${resource.path}', (_, _) => AdminContentPage(resource)),
+          _public('/admin/media', (_, _) => const AdminMediaPage()),
+          _public('/admin/tickets', (_, _) => const AdminOpsPage(users: false)),
+          _public('/admin/users', (_, _) => const AdminOpsPage(users: true)),
+          _public('/admin/billing', (_, _) => const AdminBillingPage()),
+          _public('/admin/changelog', (_, _) => const AdminChangelogPage()),
+          _public('/admin/ai', (_, _) => const AdminSystemPage(ai: true)),
+          _public('/admin/site', (_, _) => const AdminSystemPage(ai: false)),
+          _public('/admin/audit', (_, _) => const AdminAuditPage()),
+        ],
+      ),
     ],
     errorBuilder: (context, state) =>
         PublicShell(path: state.uri.path, child: const NotFoundPage()),
