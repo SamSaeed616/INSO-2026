@@ -83,13 +83,10 @@ export class S3Storage implements StorageAdapter {
 }
 
 export function createStorage(): StorageAdapter {
-  if (env.STORAGE_DRIVER === 's3') {
-    if (!env.S3_BUCKET || !env.S3_ACCESS_KEY || !env.S3_SECRET_KEY) {
-      throw new Error('STORAGE_DRIVER=s3 requires S3_BUCKET, S3_ACCESS_KEY, and S3_SECRET_KEY');
-    }
+  if (env.STORAGE_DRIVER === 's3' && env.S3_BUCKET && env.S3_ACCESS_KEY && env.S3_SECRET_KEY) {
     return new S3Storage(env.S3_BUCKET, env.S3_ENDPOINT, env.S3_REGION, env.S3_ACCESS_KEY, env.S3_SECRET_KEY);
   }
-  const root = path.resolve(process.cwd(), '../../storage/uploads');
+  const root = env.STORAGE_LOCAL_DIR ? path.resolve(env.STORAGE_LOCAL_DIR) : path.resolve(process.cwd(), '../../storage/uploads');
   return new LocalDiskStorage(root);
 }
 

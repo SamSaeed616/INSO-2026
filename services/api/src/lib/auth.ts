@@ -48,7 +48,7 @@ export function passwordIssues(password: string): string[] {
   return issues;
 }
 
-export async function createSession(userId: string, req: FastifyRequest, reply: FastifyReply): Promise<string> {
+export async function createSession(userId: string, req: FastifyRequest, reply: FastifyReply, transport: 'cookie' | 'bearer'): Promise<string> {
   const token = randomToken(32);
   const expires = new Date(Date.now() + SESSION_DAYS * 86400_000);
   await db.insert(schema.sessions).values({
@@ -58,7 +58,7 @@ export async function createSession(userId: string, req: FastifyRequest, reply: 
     ipHash: hashIp(req.ip, env.SESSION_SECRET),
     expiresAt: expires,
   });
-  reply.setCookie(SESSION_COOKIE, token, {
+  if (transport === 'cookie') reply.setCookie(SESSION_COOKIE, token, {
     httpOnly: true,
     sameSite: 'lax',
     secure: env.isProd,
@@ -121,6 +121,7 @@ export function requireUser(user: AuthUser | null): AuthUser {
 
 export function requireRoles(user: AuthUser | null, allowed: readonly Role[]): AuthUser {
   const current = requireUser(user);
+  if (current.mustChangePassword) throw new HttpError(403, 'PASSWORD_CHANGE_REQUIRED');
   if (!hasRole(current.role, allowed)) throw new HttpError(403, 'FORBIDDEN');
   return current;
 }

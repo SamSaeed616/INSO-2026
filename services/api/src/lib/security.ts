@@ -28,9 +28,15 @@ export interface RateHit {
 
 export function createSlidingWindow(limit: number, windowMs: number) {
   const buckets = new Map<string, number[]>();
+  let nextSweep = 0;
   return {
     hit(key: string, now = Date.now()): RateHit {
       const start = now - windowMs;
+      if (now >= nextSweep) {
+        for (const [bucket, hits] of buckets) if ((hits.at(-1) ?? 0) <= start) buckets.delete(bucket);
+        nextSweep = now + windowMs;
+      }
+      if (!buckets.has(key) && buckets.size >= 25_000) return { ok: false, remaining: 0, retryAfterMs: windowMs };
       const arr = (buckets.get(key) ?? []).filter((t) => t > start);
       if (arr.length >= limit) {
         buckets.set(key, arr);
@@ -42,6 +48,7 @@ export function createSlidingWindow(limit: number, windowMs: number) {
     },
     reset(): void {
       buckets.clear();
+      nextSweep = 0;
     },
   };
 }
