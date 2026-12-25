@@ -19,7 +19,7 @@ function ignored(name: string): boolean {
 }
 
 export async function unpackZip(buf: Buffer, dest: string): Promise<void> {
-  const plan = readZipCentralDirectory(buf).filter((entry) => !ignored(entry.name));
+  const plan = readZipCentralDirectory(buf);
   assertZipSafe(plan);
   await mkdir(dest, { recursive: true });
   const zip = await openBuffer(buf);

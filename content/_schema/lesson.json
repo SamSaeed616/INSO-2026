@@ -1,0 +1,58 @@
+{
+  "$ref": "#/definitions/lesson",
+  "definitions": {
+    "lesson": {
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,80}$"
+        },
+        "topicSlug": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "object",
+          "properties": {
+            "ar": {
+              "type": "string",
+              "default": ""
+            },
+            "en": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          "additionalProperties": false
+        },
+        "summary": {
+          "$ref": "#/definitions/lesson/properties/title"
+        },
+        "locale": {
+          "type": "string",
+          "enum": [
+            "ar",
+            "en"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "review",
+            "published",
+            "archived"
+          ]
+        }
+      },
+      "required": [
+        "slug",
+        "topicSlug",
+        "title"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

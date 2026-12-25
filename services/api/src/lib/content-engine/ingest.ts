@@ -33,7 +33,8 @@ async function materialize(source: string): Promise<{ dir: string; cleanup: (() 
   const abs = path.resolve(source);
   if (abs.endsWith('.zip')) {
     const dir = await mkdtemp(path.join(os.tmpdir(), 'inso-pack-'));
-    await unpackZip(await readFile(abs), dir);
+    try { await unpackZip(await readFile(abs), dir); }
+    catch (error) { await rm(dir, { recursive: true, force: true }); throw error; }
     return { dir, cleanup: () => rm(dir, { recursive: true, force: true }) };
   }
   if (abs.endsWith('.md') || abs.endsWith('.json')) {
@@ -59,7 +60,8 @@ async function ingestDirectory(options: IngestOptions & { root: string }): Promi
   const locked = await options.store.tryLock();
   if (!locked) throw new Error('INGEST_LOCKED');
   try {
-    const report = await inspect(options.root, options.store, options.publish);
+    const prepared = await plan(options.root, options.store, options.publish);
+    const { report } = prepared;
     report.dryRun = options.dryRun;
     if (options.dryRun) return report;
     if (report.errors.length) {
@@ -69,14 +71,13 @@ async function ingestDirectory(options: IngestOptions & { root: string }): Promi
     }
     try {
       await options.store.transaction(async () => {
-        await apply(report, options.store);
-        await options.store.bumpContentVersion();
+        await apply(prepared, options.store);
+        if (report.created.length || report.updated.length) await options.store.bumpContentVersion();
+        await options.store.logRun({ packId: report.packId, dryRun: false, status: 'success', report, actorId: options.actorId ?? null });
       });
-      report.status = 'ok';
-      await options.store.logRun({ packId: report.packId, dryRun: false, status: 'success', report, actorId: options.actorId ?? null });
-    } catch (error) {
+    } catch {
       report.status = 'failed';
-      report.errors.push({ severity: 'error', code: 'APPLY_FAILED', file: '', field: '', message: error instanceof Error ? error.message : 'APPLY_FAILED' });
+      report.errors.push({ severity: 'error', code: 'APPLY_FAILED', file: '', field: '', message: 'The pack could not be committed.' });
       await options.store.logRun({ packId: report.packId, dryRun: false, status: 'failed', report, actorId: options.actorId ?? null });
     }
     return report;
@@ -94,15 +95,8 @@ interface Planned {
   revisions: { entityType: 'lesson' | 'problem' | 'syllabus'; entityId: string; version: number; snapshot: Record<string, unknown>; contentHash: string }[];
 }
 
-async function inspect(root: string, store: ContentStore, publish: boolean): Promise<IngestionReport> {
-  const planned = await plan(root, store, publish);
-  return planned;
-}
-
-async function apply(report: IngestionReport, store: ContentStore): Promise<void> {
-  const planned = report as IngestionReport & { __plan?: Planned };
-  if (!planned.__plan) return;
-  for (const media of planned.__plan.media) {
+async function apply(planned: Planned, store: ContentStore): Promise<void> {
+  for (const media of planned.media) {
     if (media.action === 'create') {
       await store.insertMedia({
         sha256: media.sha256,
@@ -116,25 +110,25 @@ async function apply(report: IngestionReport, store: ContentStore): Promise<void
       }, media.bytesBuf, media.thumb);
     }
   }
-  for (const topic of planned.__plan.topics) {
+  for (const topic of planned.topics) {
     const existing = (await store.listTopics()).find((row) => row.slug === topic.slug);
     if (!existing) await store.insertTopic(topic);
     else if (existing.contentHash !== topic.contentHash) await store.updateTopic({ ...topic, id: existing.id });
   }
-  for (const rev of planned.__plan.revisions) await store.saveRevision(rev);
-  for (const lesson of planned.__plan.lessons) {
+  for (const rev of planned.revisions) await store.saveRevision(rev);
+  for (const lesson of planned.lessons) {
     const existing = await store.getLesson(lesson.slug);
     if (!existing) await store.insertLesson(lesson);
     else if (existing.contentHash !== lesson.contentHash) await store.updateLesson({ ...lesson, id: existing.id });
   }
-  for (const problem of planned.__plan.problems) {
+  for (const problem of planned.problems) {
     const existing = await store.getProblem(problem.slug);
     if (!existing) await store.insertProblem(problem);
     else if (existing.contentHash !== problem.contentHash) await store.updateProblem({ ...problem, id: existing.id });
   }
 }
 
-async function plan(root: string, store: ContentStore, publish: boolean): Promise<IngestionReport & { __plan: Planned }> {
+async function plan(root: string, store: ContentStore, publish: boolean): Promise<Planned> {
   const errors: Issue[] = [];
   const warnings: Issue[] = [];
   let pack: LoadedPack;
@@ -145,8 +139,7 @@ async function plan(root: string, store: ContentStore, publish: boolean): Promis
     const report = emptyReport('invalid', errors, warnings);
     report.errors.push({ severity: 'error', code: 'SCHEMA', file: 'manifest.json', field: '', message });
     report.status = 'failed';
-    const planned = blankPlan(report);
-    return Object.assign(report, { __plan: planned });
+    return blankPlan(report);
   }
   const report = emptyReport(pack.manifest.packId, errors, warnings);
   if (!pack.manifest.title.ar && !pack.manifest.title.en) {
@@ -250,7 +243,7 @@ async function plan(root: string, store: ContentStore, publish: boolean): Promis
       summary: { ar: node.summary?.ar ?? '', en: node.summary?.en ?? '' },
       sortOrder: node.sortOrder ?? 0,
       prerequisiteSlugs: node.prerequisiteSlugs ?? [],
-      published: publish ? true : Boolean(node.published),
+      published: publish,
       contentHash: '',
       searchText: searchBlob([node.title.ar, node.title.en, node.summary?.ar, node.summary?.en]),
     };
@@ -357,14 +350,13 @@ async function plan(root: string, store: ContentStore, publish: boolean): Promis
   }
 
   report.status = errors.length ? 'failed' : 'ok';
-  const __plan: Planned = { report, topics: plannedTopics, lessons: plannedLessons, problems: plannedProblems, media, revisions };
-  return Object.assign(report, { __plan });
+  return { report, topics: plannedTopics, lessons: plannedLessons, problems: plannedProblems, media, revisions };
 }
 
 function statusFor(given: ContentStatus | undefined, publish: boolean): ContentStatus {
   if (given === 'archived') return 'archived';
   if (publish) return 'published';
-  return given ?? 'draft';
+  return given === 'review' ? 'review' : 'draft';
 }
 
 function pushDiff(report: IngestionReport, entity: DiffRow['entity'], slug: string, file: string, previous: string | undefined, next: string): DiffRow['action'] {

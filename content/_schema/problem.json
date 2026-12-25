@@ -1,0 +1,168 @@
+{
+  "$ref": "#/definitions/problem",
+  "definitions": {
+    "problem": {
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,80}$"
+        },
+        "topicSlug": {
+          "type": "string",
+          "minLength": 1
+        },
+        "track": {
+          "type": "string",
+          "enum": [
+            "theory",
+            "experimental"
+          ]
+        },
+        "year": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1990,
+              "maximum": 2100
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "difficulty": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "title": {
+          "type": "object",
+          "properties": {
+            "ar": {
+              "type": "string",
+              "default": ""
+            },
+            "en": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          "additionalProperties": false
+        },
+        "parts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]{0,7}$"
+              },
+              "prompt": {
+                "$ref": "#/definitions/problem/properties/title"
+              },
+              "hints": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/definitions/problem/properties/title"
+                },
+                "default": []
+              },
+              "solution": {
+                "$ref": "#/definitions/problem/properties/title"
+              },
+              "answer": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "number"
+                  },
+                  "tolerancePercent": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "unit": {
+                    "type": "string",
+                    "default": ""
+                  },
+                  "sigFigs": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0
+                  }
+                },
+                "required": [
+                  "value",
+                  "tolerancePercent"
+                ],
+                "additionalProperties": false
+              },
+              "maxPoints": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "rubric": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "key": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "points": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "label": {
+                      "$ref": "#/definitions/problem/properties/title"
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "points",
+                    "label"
+                  ],
+                  "additionalProperties": false
+                },
+                "default": []
+              },
+              "figures": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "default": []
+              }
+            },
+            "required": [
+              "key",
+              "prompt"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "review",
+            "published",
+            "archived"
+          ]
+        }
+      },
+      "required": [
+        "slug",
+        "topicSlug",
+        "track",
+        "difficulty",
+        "title",
+        "parts"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

@@ -1,0 +1,62 @@
+{
+  "$ref": "#/definitions/manifest",
+  "definitions": {
+    "manifest": {
+      "type": "object",
+      "properties": {
+        "packId": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{1,63}$"
+        },
+        "schemaVersion": {
+          "type": "number",
+          "const": 1
+        },
+        "packVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "object",
+          "properties": {
+            "ar": {
+              "type": "string",
+              "default": ""
+            },
+            "en": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          "additionalProperties": false
+        },
+        "description": {
+          "$ref": "#/definitions/manifest/properties/title"
+        },
+        "author": {
+          "type": "string",
+          "default": ""
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "minAppVersion": {
+          "type": "string",
+          "default": "1.0.0"
+        }
+      },
+      "required": [
+        "packId",
+        "schemaVersion",
+        "packVersion",
+        "title"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

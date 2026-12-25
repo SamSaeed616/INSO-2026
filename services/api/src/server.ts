@@ -14,6 +14,7 @@ import { HttpError } from './lib/http.js';
 import { createSlidingWindow } from './lib/security.js';
 import { createStorage, storageStatus } from './lib/storage.js';
 import { authRoutes } from './routes/auth.js';
+import { importRoutes } from './routes/import.js';
 
 export async function buildServer() {
   const app = Fastify({ logger: { level: env.NODE_ENV === 'test' ? 'silent' : 'info' }, disableRequestLogging: true, bodyLimit: 512 * 1024, requestTimeout: 30_000 });
@@ -80,6 +81,7 @@ export async function buildServer() {
     return reply.type(useThumb ? 'image/webp' : asset.mime).header('Cache-Control', 'public, max-age=86400').send(bytes);
   });
   await app.register(authRoutes, { prefix: '/api/auth' });
+  await app.register(importRoutes, { prefix: '/api/admin', storage });
   return app;
 }
 

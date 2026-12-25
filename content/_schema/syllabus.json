@@ -1,0 +1,69 @@
+{
+  "$ref": "#/definitions/syllabus",
+  "definitions": {
+    "syllabus": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,80}$"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "unit",
+              "topic"
+            ]
+          },
+          "parentSlug": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "title": {
+            "type": "object",
+            "properties": {
+              "ar": {
+                "type": "string",
+                "default": ""
+              },
+              "en": {
+                "type": "string",
+                "default": ""
+              }
+            },
+            "additionalProperties": false
+          },
+          "summary": {
+            "$ref": "#/definitions/syllabus/items/properties/title"
+          },
+          "sortOrder": {
+            "type": "integer",
+            "default": 0
+          },
+          "prerequisiteSlugs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          },
+          "published": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "slug",
+          "kind",
+          "title"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}
