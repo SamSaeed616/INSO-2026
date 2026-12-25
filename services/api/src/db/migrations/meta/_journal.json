@@ -15,6 +15,13 @@
       "when": 1798219808608,
       "tag": "0001_mysterious_tomas",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798231706263,
+      "tag": "0002_glamorous_lethal_legion",
+      "breakpoints": true
     }
   ]
 }
