@@ -3,9 +3,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../features/auth/auth.dart';
 import '../../features/dashboard/dashboard_page.dart';
+import '../../features/account/settings_page.dart';
+import '../../features/account/student_records_page.dart';
+import '../../features/analytics/analytics_page.dart';
+import '../../features/exam_mode/exam_page.dart';
+import '../../features/learn/learn_page.dart';
+import '../../features/mistakes_review/mistakes_review_page.dart';
+import '../../features/problems/problems_page.dart';
 import '../../features/virtual_lab/lab_page.dart';
 import '../../features/student_shared/shell/app_shell.dart';
-import '../../features/student_shared/shell/command_palette.dart';
 import '../../features/student_shared/student_widgets.dart';
 import '../../features/marketing/home.dart';
 import '../../features/marketing/public_pages.dart';
@@ -106,11 +112,19 @@ final routerProvider = Provider<GoRouter>((ref) {
         ),
         routes: [
           _public('/app', (_, _) => const DashboardPage()),
-          for (final destination in destinations.skip(1).where((d) => d.path != '/app/lab'))
-            _public(destination.path, (context, state) => _pending(context, state, destination)),
           _public('/app/lab', (_, state) => LabPage(initialTab: int.tryParse(state.uri.queryParameters['tab'] ?? '') ?? 0)),
-          _public('/app/learn/:slug', (context, state) => _pending(context, state, destinations[1])),
-          _public('/app/problems/:slug', (context, state) => _pending(context, state, destinations[2])),
+          _public('/app/learn', (_, _) => const LearnPage()),
+          _public('/app/learn/:slug', (_, s) => LearnPage(key: ValueKey(s.pathParameters['slug']), slug: s.pathParameters['slug'])),
+          _public('/app/problems', (_, _) => const ProblemsPage()),
+          _public('/app/problems/:slug', (_, s) => ProblemsPage(key: ValueKey(s.pathParameters['slug']), slug: s.pathParameters['slug'])),
+          _public('/app/exam', (_, _) => const ExamPage()),
+          _public('/app/mistakes', (_, _) => const MistakesPage()),
+          _public('/app/review', (_, _) => const ReviewPage()),
+          _public('/app/analytics', (_, _) => const AnalyticsPage()),
+          _public('/app/notes', (_, _) => const NotesPage()),
+          _public('/app/billing', (_, _) => const BillingPage()),
+          _public('/app/cohort', (_, _) => const CohortPage()),
+          _public('/app/settings', (_, _) => const SettingsPage()),
         ],
       ),
       _public('/admin', (_, _) => const _WorkspaceGate(admin: true)),
@@ -141,12 +155,6 @@ GoRoute _public(String path, GoRouterWidgetBuilder build) => GoRoute(
       ),
     );
   },
-);
-
-Widget _pending(BuildContext context, GoRouterState state, Destination d) => StudentPage(
-  route: state.uri.path, title: tr(context,d.en,d.ar), children: [
-    EmptyScienceState(title:tr(context,'Not available yet','غير متاح بعد')),
-  ],
 );
 
 class _Refresh extends ChangeNotifier {

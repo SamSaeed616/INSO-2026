@@ -70,7 +70,7 @@ class StudentApi {
   Future<Json> billing() => _object('GET', 'billing/status');
   Future<Json> redeem(String code) => _object('POST', 'billing/redeem', data: {'code': code});
   Future<Json> createCohort(String name) => _object('POST', 'cohorts', data: {'name': name});
-  Future<Json> joinCohort(String code) => _object('POST', 'cohorts/join', data: {'code': code});
+  Future<Json> joinCohort(String code, {required bool shareProgress}) => _object('POST', 'cohorts/join', data: {'inviteCode': code, 'shareProgress': shareProgress});
   Future<Json> cohort(String id) => _object('GET', 'cohorts/${_id(id)}/summary');
   Future<List<Json>> sessions() => _list('auth/sessions');
   Future<void> revoke(String id) => _delete('auth/sessions/${_id(id)}');
