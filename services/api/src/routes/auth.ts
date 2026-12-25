@@ -7,6 +7,7 @@ import { createSession, hashPassword, loadUser, publicUser, readSessionToken, re
 import { createEmail } from '../lib/email.js';
 import { HttpError } from '../lib/http.js';
 import { randomToken, sha256 } from '../lib/security.js';
+import { exportExamSessions } from '../lib/student-exams.js';
 
 const email = z.string().trim().email().max(254).transform((s) => s.toLowerCase());
 const secret = z.string().min(1).max(128);
@@ -123,6 +124,42 @@ export async function authRoutes(app: FastifyInstance): Promise<void> {
     const { id } = z.object({ id: z.string().uuid() }).parse(request.params);
     await db.update(schema.sessions).set({ revokedAt: new Date() }).where(and(eq(schema.sessions.userId, user.id), eq(schema.sessions.id, id)));
     return reply.code(204).send();
+  });
+  app.get('/export', async (request, reply) => {
+    const user = requireUser(await loadUser(request));
+    z.object({}).strict().parse(request.query);
+    const { users, sessions, lessonProgress, problemAttempts, problemHintViews, mistakeVault,
+      spacedRepetitionItems, notes, bookmarks, labSessions, studyEvents, cohorts, cohortMembers,
+      couponRedemptions, aiConversations, aiMessages, aiUsageLogs } = schema;
+    const [account] = await db.select({ createdAt: users.createdAt, updatedAt: users.updatedAt })
+      .from(users).where(eq(users.id, user.id));
+    const sessionHistory = await db.select({ id: sessions.id, createdAt: sessions.createdAt,
+      lastSeenAt: sessions.lastSeenAt, expiresAt: sessions.expiresAt, revokedAt: sessions.revokedAt,
+      userAgent: sessions.userAgent }).from(sessions).where(eq(sessions.userId, user.id));
+    const progress = await db.select().from(lessonProgress).where(eq(lessonProgress.userId, user.id));
+    const attempts = await db.select().from(problemAttempts).where(eq(problemAttempts.userId, user.id));
+    const hints = await db.select().from(problemHintViews).where(eq(problemHintViews.userId, user.id));
+    const mistakes = await db.select().from(mistakeVault).where(eq(mistakeVault.userId, user.id));
+    const reviews = await db.select().from(spacedRepetitionItems).where(eq(spacedRepetitionItems.userId, user.id));
+    const savedNotes = await db.select().from(notes).where(eq(notes.userId, user.id));
+    const savedBookmarks = await db.select().from(bookmarks).where(eq(bookmarks.userId, user.id));
+    const labs = await db.select().from(labSessions).where(eq(labSessions.userId, user.id));
+    const exams = await exportExamSessions(user.id);
+    const study = await db.select().from(studyEvents).where(eq(studyEvents.userId, user.id));
+    const ownedCohorts = await db.select({ id: cohorts.id, name: cohorts.name, createdAt: cohorts.createdAt })
+      .from(cohorts).where(eq(cohorts.ownerId, user.id));
+    const memberships = await db.select().from(cohortMembers).where(eq(cohortMembers.userId, user.id));
+    const redemptions = await db.select().from(couponRedemptions).where(eq(couponRedemptions.userId, user.id));
+    const conversations = await db.select().from(aiConversations).where(eq(aiConversations.userId, user.id));
+    const messages = await db.select({ message: aiMessages, feedback: aiUsageLogs.feedback }).from(aiMessages)
+      .innerJoin(aiConversations, eq(aiMessages.conversationId, aiConversations.id))
+      .leftJoin(aiUsageLogs, and(eq(aiUsageLogs.messageId, aiMessages.id), eq(aiUsageLogs.userId, user.id)))
+      .where(eq(aiConversations.userId, user.id));
+    return reply.header('Content-Disposition', 'attachment; filename="inso-account.json"').send({
+      account: { ...publicUser(user), ...account }, sessions: sessionHistory, progress, attempts, hints, mistakes,
+      reviews, notes: savedNotes, bookmarks: savedBookmarks, labs, exams, study, ownedCohorts,
+      memberships, redemptions, ai: { conversations, messages },
+    });
   });
   app.delete('/account', async (request, reply) => {
     const user = requireUser(await loadUser(request));

@@ -18,6 +18,7 @@ import { authRoutes } from './routes/auth.js';
 import { googleRoutes } from './routes/google.js';
 import { importRoutes } from './routes/import.js';
 import { publicRoutes } from './routes/public.js';
+import { studentRoutes } from './routes/student.js';
 import { supportRoutes } from './routes/support.js';
 
 export async function buildServer() {
@@ -86,6 +87,7 @@ export async function buildServer() {
     return reply.type(useThumb ? 'image/webp' : asset.mime).header('Cache-Control', 'public, max-age=86400').send(bytes);
   });
   await app.register(publicRoutes, { prefix: '/api' });
+  await app.register(studentRoutes, { prefix: '/api' });
   await app.register(supportRoutes, { prefix: '/api', storage });
   await app.register(aiRoutes, { prefix: '/api' });
   await app.register(authRoutes, { prefix: '/api/auth' });
