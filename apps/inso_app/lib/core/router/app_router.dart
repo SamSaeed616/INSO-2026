@@ -2,6 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../features/auth/auth.dart';
+import '../../features/dashboard/dashboard_page.dart';
+import '../../features/student_shared/shell/app_shell.dart';
+import '../../features/student_shared/shell/command_palette.dart';
+import '../../features/student_shared/student_widgets.dart';
 import '../../features/marketing/home.dart';
 import '../../features/marketing/public_pages.dart';
 import '../../features/marketing/public_shell.dart';
@@ -16,7 +20,7 @@ final routerProvider = Provider<GoRouter>((ref) {
     refreshListenable: refresh,
     redirect: (_, state) {
       final auth = ref.read(authProvider);
-      final session = auth.valueOrNull;
+      final session = auth.asData?.value;
       final config = ref.read(siteConfigProvider).valueOrNull;
       final path = state.uri.path;
       final admin = const [
@@ -24,8 +28,9 @@ final routerProvider = Provider<GoRouter>((ref) {
         'ADMIN',
         'SUPER_ADMIN',
       ].contains(session?.role);
-      final workspace =
-          path == '/app' || path == '/admin' || path == '/change-password';
+      final isApp = path == '/app' || path.startsWith('/app/');
+      final isAdmin = path == '/admin' || path.startsWith('/admin/');
+      final workspace = isApp || isAdmin || path == '/change-password';
       if (config?.maintenance == true &&
           !admin &&
           !const [
@@ -40,7 +45,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       }
       if (path == '/maintenance' && config?.maintenance == false) return '/';
       if (path == '/register' && config?.registration == false) return '/login';
-      if (auth.isLoading) return null;
+      if (auth.isLoading || (auth.hasError && (isApp || isAdmin))) return null;
       if (session == null && workspace) return '/login';
       if (session?.mustChangePassword == true &&
           (workspace || path == '/login' || path == '/register') &&
@@ -50,7 +55,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       if (session != null && (path == '/login' || path == '/register')) {
         return admin ? '/admin' : '/app';
       }
-      if (path == '/admin' && !admin) return '/app';
+      if (isAdmin && !admin) return '/app';
       return null;
     },
     routes: [
@@ -94,7 +99,18 @@ final routerProvider = Provider<GoRouter>((ref) {
         (_, s) => VerifyEmailPage(token: s.uri.fragment),
       ),
       _public('/change-password', (_, _) => const ChangePasswordPage()),
-      _public('/app', (_, _) => const _WorkspaceGate()),
+      ShellRoute(
+        builder: (context, state, child) => _WorkspaceGate(
+          child: AppShell(path: state.uri.path, child: child),
+        ),
+        routes: [
+          _public('/app', (_, _) => const DashboardPage()),
+          for (final destination in destinations.skip(1))
+            _public(destination.path, (context, state) => _pending(context, state, destination)),
+          _public('/app/learn/:slug', (context, state) => _pending(context, state, destinations[1])),
+          _public('/app/problems/:slug', (context, state) => _pending(context, state, destinations[2])),
+        ],
+      ),
       _public('/admin', (_, _) => const _WorkspaceGate(admin: true)),
     ],
     errorBuilder: (context, state) =>
@@ -125,17 +141,31 @@ GoRoute _public(String path, GoRouterWidgetBuilder build) => GoRoute(
   },
 );
 
+Widget _pending(BuildContext context, GoRouterState state, Destination d) => StudentPage(
+  route: state.uri.path, title: tr(context,d.en,d.ar), children: [
+    EmptyScienceState(title:tr(context,'Not available yet','غير متاح بعد')),
+  ],
+);
+
 class _Refresh extends ChangeNotifier {
   void changed() => notifyListeners();
 }
 
 class _WorkspaceGate extends ConsumerWidget {
-  const _WorkspaceGate({this.admin = false});
+  const _WorkspaceGate({this.admin = false, this.child});
+  final Widget? child;
   final bool admin;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final auth = ref.watch(authProvider);
-    final current = auth.valueOrNull;
+    final current = auth.asData?.value;
+    if (auth.hasError && !auth.isLoading) {
+      return Scaffold(body: Center(child: EmptyScienceState(
+        title: tr(context, 'Could not verify your session', 'تعذّر التحقق من الجلسة'),
+        action: tr(context, 'Retry', 'إعادة المحاولة'),
+        onAction: () => ref.invalidate(authProvider),
+      )));
+    }
     if (auth.isLoading ||
         current == null ||
         current.mustChangePassword ||
@@ -153,6 +183,6 @@ class _WorkspaceGate extends ConsumerWidget {
         ),
       );
     }
-    return WorkspacePage(admin: admin);
+    return child ?? WorkspacePage(admin: admin);
   }
 }
