@@ -143,25 +143,25 @@ class _SupportTicketFormState extends ConsumerState<SupportTicketForm> {
       ),
       'PICKER_FAILED' => l(
         'The file picker could not open. You can still send your ticket without a screenshot.',
-        'تعذّر فتح منتقي الملفات. لا يزال بإمكانك إرسال التذكرة دون لقطة شاشة.',
+        'تعذر فتح منتقي الملفات. لا يزال بإمكانك إرسال التذكرة دون لقطة شاشة.',
       ),
       'INVALID_INPUT' => l(
         'Check the ticket details and try again.',
-        'تحقّق من بيانات التذكرة وحاول مجدداً.',
+        'تحقق من بيانات التذكرة وحاول مجددا.',
       ),
       'RATE_LIMITED' =>
         seconds != null
             ? l(
                 'Too many tickets. Try again in $seconds seconds.',
-                'تم إرسال تذاكر كثيرة. حاول مجدداً بعد $seconds ثانية.',
+                'تم إرسال تذاكر كثيرة. حاول مجددا بعد $seconds ثانية.',
               )
             : l(
                 'Too many tickets. Try again later.',
-                'تم إرسال تذاكر كثيرة. حاول مجدداً لاحقاً.',
+                'تم إرسال تذاكر كثيرة. حاول مجددا لاحقا.',
               ),
       _ => l(
         'We could not confirm that your ticket was received. Please try again later.',
-        'تعذّر تأكيد استلام تذكرتك. يرجى المحاولة لاحقاً.',
+        'تعذر تأكيد استلام تذكرتك. يرجى المحاولة لاحقا.',
       ),
     };
   }
@@ -192,7 +192,7 @@ class _SupportTicketFormState extends ConsumerState<SupportTicketForm> {
             Text(
               l(
                 'Save this tracking number for any follow-up:',
-                'احتفظ برقم التتبّع هذا لأي متابعة:',
+                'احتفظ برقم التتبع هذا لأي متابعة:',
               ),
             ),
             SelectableText(tracking, textDirection: TextDirection.ltr),
@@ -235,13 +235,13 @@ class _SupportTicketFormState extends ConsumerState<SupportTicketForm> {
         if (value.length > limit) {
           return l(
             'Use at most $limit characters.',
-            'استخدم $limit حرفاً كحد أقصى.',
+            'استخدم $limit حرفا كحد أقصى.',
           );
         }
         if (email && !RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$').hasMatch(value)) {
           return l(
             'Enter a valid email address.',
-            'أدخل عنوان بريد إلكتروني صالحاً.',
+            'أدخل عنوان بريد إلكتروني صالحا.',
           );
         }
         return null;
@@ -273,7 +273,7 @@ class _SupportTicketFormState extends ConsumerState<SupportTicketForm> {
     return PagePanel(
       child: Form(
         key: _form,
-        autovalidateMode: AutovalidateMode.onUserInteraction,
+        autovalidateMode: AutovalidateMode.disabled,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: 16,
@@ -359,7 +359,7 @@ class _SupportTicketFormState extends ConsumerState<SupportTicketForm> {
                 onPressed: busy ? null : _submit,
                 child: Text(
                   _sending
-                      ? l('Sending…', 'جارٍ الإرسال…')
+                      ? l('Sending…', 'جار الإرسال…')
                       : l('Send ticket', 'أرسل التذكرة'),
                 ),
               ),

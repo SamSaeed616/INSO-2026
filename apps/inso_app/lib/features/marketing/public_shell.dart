@@ -4,11 +4,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/config/app_config.dart';
 import '../../core/l10n/locale.dart';
+import '../../core/widgets/science_background.dart';
 import 'public_data.dart';
 import 'site_config.dart';
 
 part 'public_footer.dart';
-
 
 const publicGradient = LinearGradient(
   colors: [Color(0xff0057ff), Color(0xff06b6d4), Color(0xff6d28d9)],
@@ -26,8 +26,7 @@ class PublicShell extends ConsumerWidget {
       ('/syllabus', tr(context, 'Syllabus', 'المنهج')),
       ('/#live-lab', tr(context, 'Virtual Lab', 'المختبر الافتراضي')),
       ('/pricing', tr(context, 'Pricing', 'الأسعار')),
-      ('/about', tr(context, 'About', 'عن المنصّة')),
-      ('/support', tr(context, 'Support', 'الدعم')),
+      ('/about', tr(context, 'About', 'عن المنصة')),
     ];
     final wide = MediaQuery.sizeOf(context).width >= 1150;
     final language = TextButton(
@@ -75,10 +74,10 @@ class PublicShell extends ConsumerWidget {
       appBar: AppBar(
         toolbarHeight: 72,
         titleSpacing: 12,
-        backgroundColor: t.scaffoldBackgroundColor.withValues(alpha: .84),
+        backgroundColor: t.scaffoldBackgroundColor.withValues(alpha: .92),
         flexibleSpace: ClipRect(
           child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
+            filter: ImageFilter.blur(sigmaX: 6, sigmaY: 6),
             child: const SizedBox.expand(),
           ),
         ),
@@ -101,7 +100,18 @@ class PublicShell extends ConsumerWidget {
         actions: [
           if (wide)
             for (final (url, label) in links)
-              TextButton(onPressed: () => context.go(url), child: Text(label)),
+              TextButton(
+                onPressed: () => context.go(url),
+                style: TextButton.styleFrom(
+                  foregroundColor: path == url
+                      ? t.colorScheme.primary
+                      : t.colorScheme.onSurfaceVariant,
+                  backgroundColor: path == url
+                      ? t.colorScheme.primaryContainer.withValues(alpha: .55)
+                      : null,
+                ),
+                child: Text(label),
+              ),
           language,
           theme,
           if (wide) ...[
@@ -150,11 +160,13 @@ class PublicShell extends ConsumerWidget {
             },
           ),
           Expanded(
-            child: SingleChildScrollView(
-              key: ValueKey(path),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [child, const _PublicFooter()],
+            child: ScienceBackdrop(
+              child: SingleChildScrollView(
+                key: ValueKey(path),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [child, const _PublicFooter()],
+                ),
               ),
             ),
           ),

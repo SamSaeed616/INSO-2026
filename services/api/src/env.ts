@@ -32,6 +32,8 @@ const schema = z.object({
   S3_SECRET_KEY: z.string().optional().default(''),
   S3_REGION: z.string().optional().default('auto'),
   EMAIL_DRIVER: z.enum(['console', 'smtp', 'resend']).default('console'),
+  // Temporary launch switch: auto-verify new accounts while email delivery is not configured.
+  AUTO_VERIFY_EMAIL: z.enum(['true', 'false']).default('false').transform((v) => v === 'true'),
   SMTP_URL: z.string().optional().default(''),
   RESEND_API_KEY: z.string().optional().default(''),
   EMAIL_FROM: z.string().min(1).default('INSO Forge <noreply@localhost>'),

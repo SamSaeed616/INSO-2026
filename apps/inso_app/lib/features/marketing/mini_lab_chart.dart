@@ -34,7 +34,7 @@ class _LabChart extends StatelessWidget {
                   label: tr(
                     context,
                     'Simulated attenuation curve plotted against thickness',
-                    'منحنى التوهين المحاكى بدلالة السُمك',
+                    'منحنى التوهين المحاكى بدلالة السمك',
                   ),
                   child: points.length < 2
                       ? const SizedBox.shrink()
@@ -59,7 +59,7 @@ class _LabChart extends StatelessWidget {
                               leftTitles: AxisTitles(
                                 sideTitles: SideTitles(
                                   showTitles: true,
-                                  reservedSize: 34,
+                                  reservedSize: 46,
                                   getTitlesWidget: (v, m) => Text(
                                     v.toStringAsFixed(0),
                                     style: Theme.of(
@@ -116,7 +116,7 @@ class _LabChart extends StatelessWidget {
                 ),
               ),
               Text(
-                tr(context, 'Thickness (cm)', 'السُمك (سم)'),
+                tr(context, 'Thickness (cm)', 'السمك (سم)'),
                 style: Theme.of(context).textTheme.labelSmall,
               ),
             ],

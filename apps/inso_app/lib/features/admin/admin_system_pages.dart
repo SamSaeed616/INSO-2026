@@ -46,7 +46,7 @@ class AdminSystemPage extends ConsumerWidget {
                     ListTile(
                       title: Text('${text(row, 'provider')} · ${text(row, 'model')}'),
                       subtitle: Text(
-                        '${tr(context, 'Vision model', 'نموذج الرؤية')}: ${text(row, 'visionModel')}\n${tr(context, 'Deployment API key', 'مفتاح API في إعدادات النشر')}: ${row['hasApiKey'] == true ? text(row, 'maskedKey') : tr(context, 'Not configured', 'غير مهيّأ')}',
+                        '${tr(context, 'Vision model', 'نموذج الرؤية')}: ${text(row, 'visionModel')}\n${tr(context, 'Deployment API key', 'مفتاح API في إعدادات النشر')}: ${row['hasApiKey'] == true ? text(row, 'maskedKey') : tr(context, 'Not configured', 'غير مهيّأ')}\n${tr(context, 'Gemini is ready: set AI_PROVIDER=gemini and AI_API_KEY in the server .env, then restart the API. The key is never stored in the database or shown here.', 'Gemini جاهز: ضع AI_PROVIDER=gemini ومفتاح AI_API_KEY في ملف .env على السيرفر ثم اعد تشغيل API. لا يحفظ المفتاح في قاعدة البيانات ولا يعرض هنا.')}',
                       ),
                     ),
                   if (!ai)

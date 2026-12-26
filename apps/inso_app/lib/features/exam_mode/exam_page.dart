@@ -19,6 +19,8 @@ class _ExamPageState extends ConsumerState<ExamPage>{
   Json? session,draft;
   final edits=<String,Json>{};
   late final Timer timer;
+  final _tick=ValueNotifier<int>(0);
+  bool _expiryShown=false;
   bool linear=false,busy=false,checking=true;
   String? saveStatus;
   int index=0;
@@ -31,10 +33,10 @@ class _ExamPageState extends ConsumerState<ExamPage>{
   void initState(){
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_)=>_loadDraft());
-    timer=Timer.periodic(const Duration(seconds:1),(t){if(!mounted||!active)return;setState((){});if(t.tick%10==0&&!busy&&edits.isNotEmpty)_save();});
+    timer=Timer.periodic(const Duration(seconds:1),(t){if(!mounted||!active)return;_tick.value++;if(remaining==0&&!_expiryShown){_expiryShown=true;setState((){});}if(t.tick%10==0&&!busy&&edits.isNotEmpty)_save();});
   }
   @override
-  void dispose(){timer.cancel();super.dispose();}
+  void dispose(){timer.cancel();_tick.dispose();super.dispose();}
   Future<void> _loadDraft() async {
     if(!mounted)return;
     try{final data=await ref.read(appDbProvider).get(account:account,collection:OfflineCollection.drafts,key:draftKey);if(mounted&&data?['id'] is String)setState(()=>draft=object(data));}
@@ -52,7 +54,7 @@ class _ExamPageState extends ConsumerState<ExamPage>{
       final created=await ref.read(studentApiProvider).startExam({'blueprintId':blueprint['id'],'navigation':linear?'linear':'free'});
       final cached=await _cache(owner,db,{'id':created['id']});
       if(!mounted)return;
-      setState((){session=created;draft=null;index=0;saveStatus=cached?null:tr(context,'Local recovery unavailable','الاستعادة المحلية غير متاحة');});
+      setState((){session=created;draft=null;index=0;_expiryShown=false;saveStatus=cached?null:tr(context,'Local recovery unavailable','الاستعادة المحلية غير متاحة');});
     });
     if(mounted)setState(()=>busy=false);
   }
@@ -63,7 +65,7 @@ class _ExamPageState extends ConsumerState<ExamPage>{
       if(!mounted)return;
       final saved=object(draft!['edits']);
       final shown=rows(fetched['problems']).map((p)=>p['id']).toSet();
-      setState((){session=fetched;index=fetched['navigation']=='linear'?number(fetched['currentIndex']).toInt():0;if(active)for(final e in saved.entries){if(shown.contains(e.key))edits[e.key]=object(e.value);}draft=null;});
+      setState((){session=fetched;_expiryShown=false;index=fetched['navigation']=='linear'?number(fetched['currentIndex']).toInt():0;if(active)for(final e in saved.entries){if(shown.contains(e.key))edits[e.key]=object(e.value);}draft=null;});
     });
     if(mounted)setState(()=>busy=false);
   }
@@ -107,15 +109,22 @@ class _ExamPageState extends ConsumerState<ExamPage>{
     final total=rows(s['sections']).fold<int>(0,(n,row)=>n+(row['problemIds'] is List?(row['problemIds'] as List).length:0));
     final problem=problems.isEmpty?null:locked?problems.first:problems[index.clamp(0,problems.length-1)];
     final duration=(DateTime.tryParse(text(s,'endsAt'))?.difference(DateTime.tryParse(text(s,'startedAt'))??DateTime.now()).inSeconds??1).clamp(1,1<<30);
-    final fraction=remaining/duration;
-    final color=fraction<=.05?Theme.of(context).colorScheme.error:fraction<=.20?(Theme.of(context).brightness==Brightness.dark?const Color(0xffffbf62):const Color(0xff8b4f00)):Theme.of(context).colorScheme.onSurface;
-    final clock=[remaining~/3600,remaining~/60%60,remaining%60].map((n)=>n.toString().padLeft(2,'0')).join(':');
     return Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
-      ForgeCard(child:Wrap(spacing:10,runSpacing:6,crossAxisAlignment:WrapCrossAlignment.center,children:[
-        Icon(fraction<=.2?Icons.warning_amber:Icons.timer_outlined,color:color),Text(clock,style:tabular.copyWith(fontSize:26,color:color)),
-        MetricPill(locked?tr(context,'Forward only','للأمام فقط'):tr(context,'Free navigation','تنقّل حر'),'${index+1} / $total',icon:locked?Icons.lock_outline:Icons.open_with),
-        Chip(label:Text(busy?tr(context,'Saving…','جارٍ الحفظ…'):saveStatus??tr(context,'Autosave every 10 s','حفظ تلقائي كل ١٠ ثوانٍ'),style:tabular)),
-      ])),
+      ValueListenableBuilder<int>(valueListenable:_tick,builder:(context,_,_){
+        final left=remaining;
+        final fraction=(left/duration).clamp(0.0,1.0);
+        final color=fraction<=.05?Theme.of(context).colorScheme.error:fraction<=.20?(Theme.of(context).brightness==Brightness.dark?const Color(0xffffbf62):const Color(0xff8b4f00)):Theme.of(context).colorScheme.onSurface;
+        final clock=[left~/3600,left~/60%60,left%60].map((n)=>n.toString().padLeft(2,'0')).join(':');
+        return ForgeCard(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+          Wrap(spacing:10,runSpacing:6,crossAxisAlignment:WrapCrossAlignment.center,children:[
+            Icon(fraction<=.2?Icons.warning_amber:Icons.timer_outlined,color:color),Text(clock,style:tabular.copyWith(fontSize:26,color:color)),
+            MetricPill(locked?tr(context,'Forward only','للأمام فقط'):tr(context,'Free navigation','تنقّل حر'),'${index+1} / $total',icon:locked?Icons.lock_outline:Icons.open_with),
+            Chip(label:Text(busy?tr(context,'Saving…','جارٍ الحفظ…'):saveStatus??tr(context,'Autosave every 10 s','حفظ تلقائي كل ١٠ ثوانٍ'),style:tabular)),
+          ]),
+          const SizedBox(height:12),
+          ClipRRect(borderRadius:BorderRadius.circular(99),child:LinearProgressIndicator(value:fraction,minHeight:7,color:color)),
+        ]));
+      }),
       if(!locked)Wrap(spacing:5,children:[for(var i=0;i<problems.length;i++)ChoiceChip(label:Text('${i+1}',style:tabular),selected:index==i,onSelected:busy?null:(_)=>setState(()=>index=i))]),
       if(problem!=null)KeyedSubtree(key:ValueKey(problem['id']),child:ForgeCard(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[SectionHeader(localized(context,problem,'title')),for(final part in rows(problem['parts']))_part(problem,part)]))),
       Wrap(spacing:8,children:[

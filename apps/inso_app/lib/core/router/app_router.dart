@@ -174,11 +174,20 @@ GoRoute _public(String path, GoRouterWidgetBuilder build) => GoRoute(
     return CustomTransitionPage(
       key: state.pageKey,
       child: child,
-      transitionDuration: const Duration(milliseconds: 220),
-      transitionsBuilder: (_, animation, _, child) => FadeTransition(
-        opacity: CurveTween(curve: Curves.easeOut).animate(animation),
-        child: child,
-      ),
+      transitionDuration: const Duration(milliseconds: 180),
+      transitionsBuilder: (_, animation, _, child) {
+        final curved = CurveTween(curve: Curves.easeOutCubic).animate(animation);
+        return FadeTransition(
+          opacity: curved,
+          child: SlideTransition(
+            position: Tween<Offset>(
+              begin: const Offset(0, 0.012),
+              end: Offset.zero,
+            ).animate(curved),
+            child: child,
+          ),
+        );
+      },
     );
   },
 );

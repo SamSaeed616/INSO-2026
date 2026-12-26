@@ -13,16 +13,16 @@ class _PublicFooter extends ConsumerWidget {
         tr(context, 'Product', 'المنتج'),
         [
           ('/syllabus', tr(context, 'Syllabus', 'المنهج')),
-          ('/#live-lab', tr(context, 'Mini-lab', 'المختبر المصغّر')),
+          ('/#live-lab', tr(context, 'Mini-lab', 'المختبر المصغر')),
           ('/pricing', tr(context, 'Pricing', 'الأسعار')),
         ],
       ),
       (
         tr(context, 'Resources', 'الموارد'),
         [
-          ('/about', tr(context, 'About', 'عن المنصّة')),
+          ('/about', tr(context, 'About', 'عن المنصة')),
           ('/support', tr(context, 'Support', 'الدعم')),
-          ('/changelog', tr(context, 'Changelog', 'سجلّ التغييرات')),
+          ('/changelog', tr(context, 'Changelog', 'سجل التغييرات')),
         ],
       ),
       (
@@ -47,7 +47,7 @@ class _PublicFooter extends ConsumerWidget {
             runSpacing: 24,
             children: [
               SizedBox(
-                width: 230,
+                width: 300,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -56,8 +56,17 @@ class _PublicFooter extends ConsumerWidget {
                       tr(
                         context,
                         'A bilingual workspace for nuclear-science preparation.',
-                        'منصّة ثنائية اللغة للتحضير في العلوم النووية.',
+                        'منصة ثنائية اللغة للتحضير في العلوم النووية.',
                       ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      tr(
+                        context,
+                        'Created by a bronze medalist at last year’s International Nuclear Science Olympiad. An independent preparation platform, not an official INSO programme.',
+                        'من إعداد حائز على برونزية أولمبياد العلوم النووية الدولي في العام الماضي. منصة تحضير مستقلة، وليست برنامجا رسميا تابعا للأولمبياد.',
+                      ),
+                      style: theme.textTheme.bodySmall,
                     ),
                     const SizedBox(height: 10),
                     Row(
@@ -76,7 +85,7 @@ class _PublicFooter extends ConsumerWidget {
                                 ? tr(
                                     context,
                                     'Checking status…',
-                                    'جارٍ التحقّق…',
+                                    'جار التحقق…',
                                   )
                                 : up
                                 ? '${tr(context, 'API online', 'الخادم متاح')}${latency is num ? ' · $latency ms' : ''}'

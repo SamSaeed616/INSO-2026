@@ -18,24 +18,24 @@ class _Bento extends ConsumerWidget {
       (
         Icons.science_outlined,
         const Color(0xff0891b2),
-        tr(context, 'Virtual lab', 'المختبر الافتراضي'),
+        tr(context, 'Virtual experiments', 'تجارب افتراضية'),
         Text(
           tr(
             context,
-            'Change the absorber and compare simulated counts.',
-            'غيّر المادّة الماصّة وقارن العدّات المحاكية.',
+            'Change one variable at a time, collect simulated readings, fit the model, and learn what the residuals are telling you.',
+            'غير متغيرا واحدا في كل مرة، واجمع قراءات محاكية، وطابق النموذج، وتعلم ما تخبرك به البواقي.',
           ),
         ),
       ),
       (
         Icons.stairs_outlined,
         const Color(0xff2563eb),
-        tr(context, 'Hint ladder · planned', 'تدرّج التلميحات · مخطّط'),
+        tr(context, 'Problems with a hint ladder', 'مسائل بتدرج تلميحات'),
         Text(
           tr(
             context,
-            'Start with a cue, then a method, then a worked explanation.',
-            'ابدأ بإشارة، ثمّ طريقة، ثمّ شرح مفصّل.',
+            'Attempt first. Reveal a cue only when you need it, then compare your reasoning with a worked path.',
+            'حاول أولا، واكشف تلميحا عند الحاجة فقط، ثم قارن استدلالك بمسار حل مفصل.',
           ),
         ),
       ),
@@ -64,36 +64,40 @@ class _Bento extends ConsumerWidget {
       (
         Icons.history,
         const Color(0xff059669),
-        tr(context, 'Mistake vault · planned', 'سجلّ الأخطاء · مخطّط'),
+        tr(
+          context,
+          'Mistake review that sticks',
+          'مراجعة أخطاء تثبت في الذاكرة',
+        ),
         Text(
           tr(
             context,
-            'Revisit mistakes at spaced intervals rather than rereading everything.',
-            'راجِع الأخطاء على فترات متباعدة بدل إعادة قراءة كلّ شيء.',
+            'Turn every slip into a scheduled second attempt, so weak points return before the exam does.',
+            'حول كل هفوة إلى محاولة ثانية مجدولة، لتعود نقاط الضعف إليك قبل أن يعود الامتحان.',
           ),
         ),
       ),
       (
         Icons.timer_outlined,
         const Color(0xffd97706),
-        tr(context, 'Exam simulator · planned', 'محاكي الامتحان · مخطّط'),
+        tr(context, 'Timed exam training', 'تدريب امتحان مؤقت'),
         Text(
           tr(
             context,
-            'Practice time management before the real exam.',
-            'تدرّب على إدارة الوقت قبل الامتحان.',
+            'Build pacing, stamina, and calm decision-making under realistic time pressure.',
+            'ابن إيقاع الحل والقدرة على الاستمرار واتخاذ القرار بهدوء تحت ضغط زمني واقعي.',
           ),
         ),
       ),
       (
         Icons.auto_awesome_outlined,
         const Color(0xff6d28d9),
-        tr(context, 'AI tutor · planned', 'المساعد الذكي · مخطّط'),
+        tr(context, 'Guidance when you are stuck', 'إرشاد حين تتعثر'),
         Text(
           tr(
             context,
-            'Optional Socratic guidance. Screen capture is not active on these pages.',
-            'إرشاد سقراطي اختياري. التقاط الشاشة غير مفعّل في هذه الصفحات.',
+            'Optional Socratic guidance that asks the next useful question instead of handing you the final line.',
+            'إرشاد سقراطي اختياري يطرح السؤال المفيد التالي بدل أن يسلمك السطر الأخير.',
           ),
         ),
       ),
@@ -104,10 +108,22 @@ class _Bento extends ConsumerWidget {
         Text(
           tr(
             context,
-            'A more deliberate way to prepare',
-            'طريقة أكثر تنظيمًا للتحضير',
+            'Everything a serious candidate needs, in one place',
+            'كل ما يحتاجه المرشح الجاد، في مكان واحد',
           ),
           style: t.textTheme.headlineMedium,
+        ),
+        const SizedBox(height: 10),
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 780),
+          child: Text(
+            tr(
+              context,
+              'No scattered tabs, no guessing what to study next. Learn the idea, test it in the lab, solve under pressure, review the miss, and repeat with intent.',
+              'لا تبويبات مبعثرة ولا حيرة فيما تدرسه بعد ذلك. تعلم الفكرة، واختبرها في المختبر، وحل تحت الضغط، وراجع الخطأ، ثم كرر بقصد واضح.',
+            ),
+            style: t.textTheme.bodyLarge,
+          ),
         ),
         const SizedBox(height: 18),
         LayoutBuilder(
@@ -124,23 +140,25 @@ class _Bento extends ConsumerWidget {
                 for (final (icon, color, title, body) in cards)
                   SizedBox(
                     width: (box.maxWidth - (columns - 1) * 12) / columns,
-                    child: Card(
-                      margin: EdgeInsets.zero,
-                      color: Color.alphaBlend(
-                        color.withValues(alpha: .08),
-                        t.colorScheme.surface,
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsetsDirectional.all(18),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Icon(icon, color: t.colorScheme.primary),
-                            const SizedBox(height: 10),
-                            Text(title, style: t.textTheme.titleMedium),
-                            const SizedBox(height: 6),
-                            body,
-                          ],
+                    child: HoverLift(
+                      child: Card(
+                        margin: EdgeInsets.zero,
+                        color: Color.alphaBlend(
+                          color.withValues(alpha: .08),
+                          t.colorScheme.surface,
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsetsDirectional.all(18),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Icon(icon, color: t.colorScheme.primary),
+                              const SizedBox(height: 10),
+                              Text(title, style: t.textTheme.titleMedium),
+                              const SizedBox(height: 6),
+                              body,
+                            ],
+                          ),
                         ),
                       ),
                     ),

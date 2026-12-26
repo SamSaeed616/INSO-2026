@@ -25,7 +25,7 @@ class LegalPage extends StatelessWidget {
             l('AI and screen capture', 'الذكاء الاصطناعي والتقاط الشاشة'),
             l(
               'Screen capture requires your explicit consent. Review any capture before sending it and redact names, messages, credentials and other sensitive details. Only share content you have permission to share. Submitted context may be processed by the configured AI provider.',
-              'يتطلب التقاط الشاشة موافقتك الصريحة. راجع اللقطة قبل إرسالها واحجب الأسماء والرسائل وبيانات الاعتماد وغيرها من المعلومات الحساسة. لا تشارك سوى المحتوى الذي يُسمح لك بمشاركته. قد يعالج مزوّد الذكاء الاصطناعي المهيأ السياق الذي ترسله.',
+              'يتطلب التقاط الشاشة موافقتك الصريحة. راجع اللقطة قبل إرسالها واحجب الأسماء والرسائل وبيانات الاعتماد وغيرها من المعلومات الحساسة. لا تشارك سوى المحتوى الذي يسمح لك بمشاركته. قد يعالج مزود الذكاء الاصطناعي المهيأ السياق الذي ترسله.',
             ),
           ),
           (
@@ -44,14 +44,14 @@ class LegalPage extends StatelessWidget {
             l('Educational use', 'الاستخدام التعليمي'),
             l(
               'INSO Forge is a preparation platform, not a competition organizer or a guarantee of results. Virtual labs and AI guidance are learning aids, not instructions for real-world experiments.',
-              'INSO Forge منصة للإعداد وليست جهة منظّمة للمسابقة ولا تضمن النتائج. المختبرات الافتراضية وإرشادات الذكاء الاصطناعي وسائل تعليمية وليست تعليمات لإجراء تجارب فعلية.',
+              'INSO Forge منصة للإعداد وليست جهة منظمة للمسابقة ولا تضمن النتائج. المختبرات الافتراضية وإرشادات الذكاء الاصطناعي وسائل تعليمية وليست تعليمات لإجراء تجارب فعلية.',
             ),
           ),
           (
             l('Responsible access', 'الاستخدام المسؤول'),
             l(
               'Keep your account credentials private. Do not disrupt the service, misuse access codes or upload content you lack permission to share.',
-              'حافظ على سرية بيانات اعتماد حسابك. لا تعطّل الخدمة ولا تسئ استخدام رموز الوصول ولا ترفع محتوى لا تملك إذناً بمشاركته.',
+              'حافظ على سرية بيانات اعتماد حسابك. لا تعطل الخدمة ولا تسئ استخدام رموز الوصول ولا ترفع محتوى لا تملك إذنا بمشاركته.',
             ),
           ),
         ],
@@ -63,7 +63,7 @@ class LegalPage extends StatelessWidget {
             l('Before payment', 'قبل الدفع'),
             l(
               'Review the price, billing period and purchase terms shown by the seller. Preview tiers are not an offer to purchase.',
-              'راجع السعر ودورة الفوترة وشروط الشراء التي يعرضها البائع. الباقات الاستعراضية ليست عرضاً للشراء.',
+              'راجع السعر ودورة الفوترة وشروط الشراء التي يعرضها البائع. الباقات الاستعراضية ليست عرضا للشراء.',
             ),
           ),
           (
@@ -124,7 +124,7 @@ class NotFoundPage extends StatelessWidget {
     subtitle: local(
       context,
       'This link might be out of date or the page may have moved.',
-      'قد يكون الرابط قديماً أو ربما انتقلت الصفحة إلى عنوان آخر.',
+      'قد يكون الرابط قديما أو ربما انتقلت الصفحة إلى عنوان آخر.',
     ),
   );
 }
@@ -143,7 +143,7 @@ class MaintenancePage extends StatelessWidget {
     subtitle: local(
       context,
       'Some parts of the platform are temporarily unavailable. Please check back in a little while.',
-      'بعض أجزاء المنصة غير متاحة مؤقتاً. يُرجى المحاولة بعد قليل.',
+      'بعض أجزاء المنصة غير متاحة مؤقتا. يرجى المحاولة بعد قليل.',
     ),
   );
 }
@@ -158,7 +158,7 @@ class PublicErrorPage extends StatelessWidget {
     subtitle: local(
       context,
       'We could not open this page. Try returning home or contact support if the issue persists.',
-      'تعذّر فتح هذه الصفحة. جرّب العودة إلى الرئيسية أو تواصل مع الدعم إذا استمرت المشكلة.',
+      'تعذر فتح هذه الصفحة. جرب العودة إلى الرئيسية أو تواصل مع الدعم إذا استمرت المشكلة.',
     ),
   );
 }

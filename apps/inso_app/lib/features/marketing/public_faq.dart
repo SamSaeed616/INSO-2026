@@ -17,14 +17,14 @@ const _entries = <(String, String, String, String, String)>[
     'Where should I start?',
     'من أين أبدأ؟',
     'Open the syllabus to see the topic hierarchy and published lesson and problem counts. If nothing is listed, content has not been published yet.',
-    'افتح المنهج للاطّلاع على تسلسل الموضوعات وأعداد الدروس والمسائل المنشورة. إذا كانت القائمة فارغة، فهذا يعني أن المحتوى لم يُنشر بعد.',
+    'افتح المنهج للاطلاع على تسلسل الموضوعات وأعداد الدروس والمسائل المنشورة. إذا كانت القائمة فارغة، فهذا يعني أن المحتوى لم ينشر بعد.',
   ),
   (
     'getting-started',
     'Can I study in Arabic or English?',
     'هل يمكنني الدراسة بالعربية أو الإنجليزية؟',
     'Use the language switcher to change the interface. If a published item has not been translated, the available language is shown.',
-    'استخدم مبدّل اللغة لتغيير الواجهة. إذا لم تُترجَم مادة منشورة، تظهر باللغة المتوفرة.',
+    'استخدم مبدل اللغة لتغيير الواجهة. إذا لم تترجم مادة منشورة، تظهر باللغة المتوفرة.',
   ),
   (
     'virtual-lab',
@@ -38,14 +38,14 @@ const _entries = <(String, String, String, String, String)>[
     'Should I share a screenshot with AI?',
     'هل أشارك لقطة شاشة مع الذكاء الاصطناعي؟',
     'Screen capture requires your explicit consent. Share only what the question needs, and remove private details before sending. Check important answers independently.',
-    'يتطلب التقاط الشاشة موافقتك الصريحة. شارك فقط ما يحتاجه السؤال واحجب التفاصيل الخاصة قبل الإرسال. تحقّق من الإجابات المهمة بصورة مستقلة.',
+    'يتطلب التقاط الشاشة موافقتك الصريحة. شارك فقط ما يحتاجه السؤال واحجب التفاصيل الخاصة قبل الإرسال. تحقق من الإجابات المهمة بصورة مستقلة.',
   ),
   (
     'account-security',
     'I forgot my password. What now?',
     'نسيت كلمة المرور، ماذا أفعل؟',
     'Use the password reset link on the sign-in page. If a message does not arrive, check spam and confirm that you entered your account email.',
-    'استخدم رابط إعادة تعيين كلمة المرور في صفحة تسجيل الدخول. إذا لم تصلك رسالة، فتحقّق من البريد غير المرغوب فيه ومن صحة عنوان حسابك.',
+    'استخدم رابط إعادة تعيين كلمة المرور في صفحة تسجيل الدخول. إذا لم تصلك رسالة، فتحقق من البريد غير المرغوب فيه ومن صحة عنوان حسابك.',
   ),
   (
     'billing-codes',
@@ -59,7 +59,35 @@ const _entries = <(String, String, String, String, String)>[
     'What should I include in a technical ticket?',
     'ماذا أذكر في تذكرة الدعم التقني؟',
     'Include the page, what you expected, what happened, and steps to repeat it. An optional PNG, JPEG or WebP screenshot must be under 5 MB. Hide personal information first.',
-    'اذكر الصفحة وما توقّعته وما حدث وخطوات تكراره. يمكن إرفاق لقطة PNG أو JPEG أو WebP بحجم أقل من 5 ميغابايت. احجب البيانات الشخصية أولاً.',
+    'اذكر الصفحة وما توقعته وما حدث وخطوات تكراره. يمكن إرفاق لقطة PNG أو JPEG أو WebP بحجم أقل من 5 ميغابايت. احجب البيانات الشخصية أولا.',
+  ),
+  (
+    'getting-started',
+    'I am a beginner. Is this for me?',
+    'انا مبتدئ. هل هذا مناسب لي؟',
+    'Yes. Start with the syllabus map and the free trial, then move to full lessons when the ideas feel familiar. Every level has a next step.',
+    'نعم. ابدأ بخريطة المنهج والتجربة المجانية، ثم انتقل الى الدروس الكاملة عندما تصبح الافكار مألوفة. لكل مستوى خطوة تالية.',
+  ),
+  (
+    'getting-started',
+    'What does the subscription unlock?',
+    'ماذا يفتح الاشتراك؟',
+    'Detailed explanations, the full document library, all five virtual labs, timed exam training, mistake review, and AI guidance.',
+    'الشرح المفصل، ومكتبة المستندات الكاملة، والمختبرات الافتراضية الخمسة، وتدريب الامتحانات المؤقت، ومراجعة الاخطاء، والارشاد الذكي.',
+  ),
+  (
+    'virtual-lab',
+    'How is the virtual lab different from the home challenge?',
+    'ما الفرق بين المختبر الافتراضي وتحدي الصفحة الرئيسية؟',
+    'The challenge asks you to deduce an answer from data. The lab lets you run the experiment yourself, fit the model, and report uncertainty.',
+    'التحدي يطلب منك استنتاج اجابة من البيانات. المختبر يتيح لك تنفيذ التجربة بنفسك ومطابقة النموذج وذكر عدم اليقين.',
+  ),
+  (
+    'billing-codes',
+    'Which plan should I choose?',
+    'اي باقة اختار؟',
+    'Pro Competitor covers serious preparation. All-Inclusive removes limits on AI guidance, documents, and support.',
+    'المنافس المحترف يغطي التحضير الجاد. الشاملة تزيل حدود الارشاد الذكي والمستندات والدعم.',
   ),
 ];
 
@@ -139,7 +167,7 @@ class _SupportFaqState extends State<SupportFaq> {
             icon: Icons.search_off_rounded,
             message: l(
               'No answers match your search. Try another term or send a support ticket.',
-              'لا توجد إجابات تطابق بحثك. جرّب عبارة أخرى أو أرسل تذكرة دعم.',
+              'لا توجد إجابات تطابق بحثك. جرب عبارة أخرى أو أرسل تذكرة دعم.',
             ),
           )
         else
@@ -171,7 +199,7 @@ class _SupportFaqState extends State<SupportFaq> {
               context,
               '/support',
               'Visit the help center',
-              'زُر مركز المساعدة',
+              'زر مركز المساعدة',
             ),
           ),
       ],

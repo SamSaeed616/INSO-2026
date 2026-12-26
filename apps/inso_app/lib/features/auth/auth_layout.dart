@@ -187,7 +187,7 @@ class _OrbitPanelState extends State<_OrbitPanel>
     with SingleTickerProviderStateMixin {
   late final AnimationController _clock = AnimationController(
     vsync: this,
-    duration: const Duration(seconds: 16),
+    duration: const Duration(seconds: 28),
   );
 
   @override
@@ -215,7 +215,7 @@ class _OrbitPanelState extends State<_OrbitPanel>
         gradient: const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xff102565), Color(0xff101838), Color(0xff0a1329)],
+          colors: [Color(0xff0b1220), Color(0xff101a2e), Color(0xff171426)],
         ),
       ),
       child: Padding(
@@ -244,7 +244,11 @@ class _OrbitPanelState extends State<_OrbitPanel>
               ),
             ),
             Text(
-              tr(context, 'Train for the olympiad.', 'استعدّ للأولمبياد.'),
+              tr(
+                context,
+                'Train for the olympiad, one deliberate step at a time.',
+                'استعدّ للأولمبياد، خطوة مدروسة بعد أخرى.',
+              ),
               style: theme.textTheme.headlineMedium?.copyWith(
                 color: Colors.white,
               ),
@@ -253,11 +257,22 @@ class _OrbitPanelState extends State<_OrbitPanel>
             Text(
               tr(
                 context,
-                'A bilingual workspace for nuclear science preparation.',
-                'مساحة عمل ثنائية اللغة للاستعداد في العلوم النووية.',
+                'Lessons, virtual experiments, timed practice, and mistake review in Arabic and English — created by a bronze medalist at last year’s International Nuclear Science Olympiad.',
+                'دروس وتجارب افتراضية وتدريب مؤقّت ومراجعة أخطاء بالعربية والإنجليزية — من إعداد حائز على برونزية أولمبياد العلوم النووية الدولي في العام الماضي.',
               ),
               style: theme.textTheme.bodyLarge?.copyWith(
                 color: const Color(0xffdae4ff),
+              ),
+            ),
+            const SizedBox(height: 18),
+            Text(
+              tr(
+                context,
+                'An independent preparation platform, not an official INSO programme.',
+                'منصة تحضير مستقلة، وليست برنامجًا رسميًا تابعًا للأولمبياد.',
+              ),
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: const Color(0xffaebfe8),
               ),
             ),
           ],

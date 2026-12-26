@@ -13,11 +13,11 @@ class SyllabusPage extends ConsumerWidget {
     final canImport = role == 'ADMIN' || role == 'SUPER_ADMIN';
     String l(String en, String ar) => local(context, en, ar);
     return MarketingPage(
-      label: l('LEARNING MAP', 'خارطة التعلّم'),
+      label: l('LEARNING MAP', 'خارطة التعلم'),
       title: l('Syllabus explorer', 'مستكشف المنهج'),
       subtitle: l(
         'Browse the topic hierarchy and see what has been published for each topic.',
-        'تصفّح تسلسل الموضوعات واطّلع على المواد المنشورة لكل موضوع.',
+        'تصفح تسلسل الموضوعات واطلع على المواد المنشورة لكل موضوع.',
       ),
       children: [
         ref
@@ -28,7 +28,7 @@ class SyllabusPage extends ConsumerWidget {
                 icon: Icons.cloud_off_outlined,
                 message: l(
                   'The syllabus could not be loaded.',
-                  'تعذّر تحميل المنهج.',
+                  'تعذر تحميل المنهج.',
                 ),
                 retry: () => ref.invalidate(publicSyllabus),
               ),
@@ -37,7 +37,7 @@ class SyllabusPage extends ConsumerWidget {
                       icon: Icons.account_tree_outlined,
                       message: l(
                         'No syllabus topics have been published yet.',
-                        'لم تُنشر أي موضوعات في المنهج بعد.',
+                        'لم تنشر أي موضوعات في المنهج بعد.',
                       ),
                     )
                   : _TopicMap(rows: rows),
@@ -243,7 +243,7 @@ class _ChangelogPageState extends ConsumerState<ChangelogPage> {
                 icon: Icons.cloud_off_outlined,
                 message: l(
                   'Release notes could not be loaded.',
-                  'تعذّر تحميل ملاحظات الإصدارات.',
+                  'تعذر تحميل ملاحظات الإصدارات.',
                 ),
                 retry: () => ref.invalidate(publicChangelog),
               ),

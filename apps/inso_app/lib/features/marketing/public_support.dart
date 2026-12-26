@@ -17,7 +17,7 @@ class SupportPage extends ConsumerWidget {
       title: l('How can we help?', 'كيف يمكننا مساعدتك؟'),
       subtitle: l(
         'Find an answer, check the live system status, or send us a support ticket.',
-        'اعثر على إجابة، أو تحقّق من حالة النظام، أو أرسل إلينا تذكرة دعم.',
+        'اعثر على إجابة، أو تحقق من حالة النظام، أو أرسل إلينا تذكرة دعم.',
       ),
       children: [
         const SupportFaq(searchable: true),
@@ -31,7 +31,7 @@ class SupportPage extends ConsumerWidget {
                 icon: Icons.cloud_off_outlined,
                 message: l(
                   'Unable to reach the health endpoint.',
-                  'تعذّر الاتصال بخدمة التحقق من الحالة.',
+                  'تعذر الاتصال بخدمة التحقق من الحالة.',
                 ),
                 retry: () => ref.invalidate(publicHealth),
               ),
@@ -75,21 +75,21 @@ class _HealthStatus extends StatelessWidget {
             l('Database', 'قاعدة البيانات'),
             database
                 ? l('Reachable', 'متاحة')
-                : l('Unreachable', 'يتعذّر الاتصال بها'),
+                : l('Unreachable', 'يتعذر الاتصال بها'),
             database ? Icons.check_circle_outline : Icons.error_outline,
           ),
           for (final (name, configured) in [
             (l('Storage', 'التخزين'), storage?['configured'] as bool?),
             (
-              l('AI provider', 'مزوّد الذكاء الاصطناعي'),
+              l('AI provider', 'مزود الذكاء الاصطناعي'),
               ai?['configured'] as bool?,
             ),
           ])
             status(
               name,
               switch (configured) {
-                true => l('Configured', 'مهيّأ'),
-                false => l('Not configured', 'غير مهيّأ'),
+                true => l('Configured', 'مهيأ'),
+                false => l('Not configured', 'غير مهيأ'),
                 null => l('Unknown', 'غير معروف'),
               },
               configured == true ? Icons.settings_outlined : Icons.info_outline,
@@ -98,7 +98,7 @@ class _HealthStatus extends StatelessWidget {
             Text(
               l(
                 'Server probe: $latency ms',
-                'زمن فحص الخادم: $latency ملّي ثانية',
+                'زمن فحص الخادم: $latency ملي ثانية',
               ),
             ),
           Text(
@@ -110,7 +110,7 @@ class _HealthStatus extends StatelessWidget {
           OutlinedButton.icon(
             onPressed: refresh,
             icon: const Icon(Icons.refresh_rounded),
-            label: Text(l('Check again', 'تحقّق مجدداً')),
+            label: Text(l('Check again', 'تحقق مجددا')),
           ),
         ],
       ),

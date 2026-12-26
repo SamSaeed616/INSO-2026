@@ -18,7 +18,7 @@ class MarketingPage extends StatelessWidget {
     required this.title,
     required this.subtitle,
     required this.children,
-    this.maxWidth = 1120,
+    this.maxWidth = 1240,
   });
 
   final String label, title, subtitle;
@@ -32,7 +32,10 @@ class MarketingPage extends StatelessWidget {
       child: ConstrainedBox(
         constraints: BoxConstraints(maxWidth: maxWidth),
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 48),
+          padding: const EdgeInsetsDirectional.symmetric(
+            horizontal: 24,
+            vertical: 40,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: 26,
@@ -47,14 +50,14 @@ class MarketingPage extends StatelessWidget {
                       label,
                       style: theme.textTheme.labelLarge?.copyWith(
                         color: theme.colorScheme.primary,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
                     Text(
                       title,
                       style: theme.textTheme.headlineLarge?.copyWith(
                         fontFamily: theme.textTheme.headlineMedium?.fontFamily,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
                     Text(
@@ -81,13 +84,31 @@ class PagePanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    final dark = Theme.of(context).brightness == Brightness.dark;
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: colors.surfaceContainerLow,
+        gradient: LinearGradient(
+          begin: AlignmentDirectional.topStart,
+          end: AlignmentDirectional.bottomEnd,
+          colors: [
+            colors.surface.withValues(alpha: dark ? .92 : .96),
+            colors.surfaceContainerLow.withValues(alpha: dark ? .88 : .9),
+          ],
+        ),
         border: Border.all(color: colors.outlineVariant),
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(24),
+        boxShadow: [
+          BoxShadow(
+            color: colors.shadow.withValues(alpha: dark ? .22 : .07),
+            blurRadius: 24,
+            offset: const Offset(0, 10),
+          ),
+        ],
       ),
-      child: Padding(padding: const EdgeInsets.all(20), child: child),
+      child: Padding(
+        padding: const EdgeInsetsDirectional.all(24),
+        child: child,
+      ),
     );
   }
 }
@@ -102,7 +123,7 @@ class SectionTitle extends StatelessWidget {
       text,
       style: Theme.of(
         context,
-      ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
+      ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600),
     ),
   );
 }
@@ -137,7 +158,7 @@ class PageNotice extends StatelessWidget {
 }
 
 Widget pageLoading(BuildContext context) => LinearProgressIndicator(
-  semanticsLabel: local(context, 'Loading', 'جارٍ التحميل'),
+  semanticsLabel: local(context, 'Loading', 'جار التحميل'),
 );
 
 Widget pageLink(BuildContext context, String path, String en, String ar) =>

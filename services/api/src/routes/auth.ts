@@ -35,9 +35,9 @@ export async function authRoutes(app: FastifyInstance): Promise<void> {
     const body = registration.parse(request.body);
     const [settings] = await db.select({ open: schema.siteSettings.registrationOpen }).from(schema.siteSettings).limit(1);
     if (settings?.open === false) throw new HttpError(403, 'REGISTRATION_CLOSED');
-    const [user] = await db.insert(schema.users).values({ email: body.email, name: body.name, locale: body.locale, passwordHash: await hashPassword(body.password) })
+    const [user] = await db.insert(schema.users).values({ email: body.email, name: body.name, locale: body.locale, passwordHash: await hashPassword(body.password), emailVerifiedAt: env.AUTO_VERIFY_EMAIL ? new Date() : null })
       .onConflictDoNothing({ target: schema.users.email }).returning();
-    if (user) {
+    if (user && !env.AUTO_VERIFY_EMAIL) {
       try { await issueEmail(user, false); }
       catch { request.log.warn('Email verification delivery failed'); }
     }

@@ -78,6 +78,7 @@ class _AuthFormState extends ConsumerState<_AuthForm> {
   final _email = TextEditingController();
   final _password = TextEditingController();
   final _current = TextEditingController();
+  final _confirm = TextEditingController();
   bool _busy = false;
   bool _done = false;
   bool _capsLock = false;
@@ -115,7 +116,7 @@ class _AuthFormState extends ConsumerState<_AuthForm> {
   void dispose() {
     HardwareKeyboard.instance.removeHandler(_onKey);
     _retryTimer?.cancel();
-    for (final field in [_name, _email, _password, _current]) {
+    for (final field in [_name, _email, _password, _current, _confirm]) {
       field.dispose();
     }
     super.dispose();
@@ -134,12 +135,12 @@ class _AuthFormState extends ConsumerState<_AuthForm> {
 
   String get _intro => switch (_mode) {
     _Mode.login => _t(
-      'Pick up your preparation where you left off.',
-      'تابع استعدادك من حيث توقّفت.',
+      'Welcome back. Your lessons, lab sessions, mistakes, and exam progress are waiting where you left them.',
+      'أهلًا بعودتك. دروسك وجلسات مختبرك وأخطاؤك وتقدّمك في الامتحانات بانتظارك حيث تركتها.',
     ),
     _Mode.register => _t(
-      'Start your nuclear science preparation with INSO Forge.',
-      'ابدأ الاستعداد في العلوم النووية مع INSO Forge.',
+      'Create your free workspace for lessons, virtual experiments, timed practice, and mistake review.',
+      'أنشئ مساحة عملك المجانية للدروس والتجارب الافتراضية والتدريب المؤقّت ومراجعة الأخطاء.',
     ),
     _Mode.forgot => _t(
       'Enter your email to request a recovery link.',
@@ -293,6 +294,7 @@ class _AuthFormState extends ConsumerState<_AuthForm> {
       TextInput.finishAutofillContext(shouldSave: _mode == _Mode.login);
       _password.clear();
       _current.clear();
+      _confirm.clear();
       setState(() => _done = true);
     } on AuthFailure catch (failure) {
       if (!mounted) return;
@@ -371,7 +373,7 @@ class _AuthFormState extends ConsumerState<_AuthForm> {
         onDisposeAction: AutofillContextAction.cancel,
         child: Form(
           key: _form,
-          autovalidateMode: AutovalidateMode.onUserInteraction,
+          autovalidateMode: AutovalidateMode.disabled,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -394,6 +396,58 @@ class _AuthFormState extends ConsumerState<_AuthForm> {
               ] else if (denied) ...[
                 _link('/login', 'Back to sign in', 'العودة إلى تسجيل الدخول'),
               ] else ...[
+                if (_mode == _Mode.login || _mode == _Mode.register) ...[
+                  SegmentedButton<_Mode>(
+                    segments: [
+                      ButtonSegment(
+                        value: _Mode.login,
+                        icon: const Icon(Icons.login_rounded),
+                        label: Text(_t('Sign in', 'تسجيل الدخول')),
+                      ),
+                      ButtonSegment(
+                        value: _Mode.register,
+                        icon: const Icon(Icons.person_add_alt_1_rounded),
+                        label: Text(_t('Create account', 'إنشاء حساب')),
+                      ),
+                    ],
+                    selected: {_mode},
+                    onSelectionChanged: _busy
+                        ? null
+                        : (selection) => context.go(
+                            selection.first == _Mode.login
+                                ? '/login'
+                                : '/register',
+                          ),
+                  ),
+                  const SizedBox(height: 18),
+                ],
+                if (_mode == _Mode.register) ...[
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      Chip(
+                        avatar: const Icon(Icons.looks_one_outlined, size: 18),
+                        label: Text(_t('Create account', 'أنشئ الحساب')),
+                      ),
+                      Chip(
+                        avatar: const Icon(
+                          Icons.mark_email_read_outlined,
+                          size: 18,
+                        ),
+                        label: Text(_t('Verify email', 'أكّد البريد')),
+                      ),
+                      Chip(
+                        avatar: const Icon(
+                          Icons.rocket_launch_outlined,
+                          size: 18,
+                        ),
+                        label: Text(_t('Start preparing', 'ابدأ التحضير')),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 18),
+                ],
                 if (oauthError)
                   AuthNotice(
                     _t(
@@ -424,7 +478,12 @@ class _AuthFormState extends ConsumerState<_AuthForm> {
                       textInputAction: TextInputAction.next,
                       textCapitalization: TextCapitalization.words,
                       decoration: InputDecoration(
-                        labelText: _t('Name', 'الاسم'),
+                        labelText: _t('Full name', 'الاسم الكامل'),
+                        hintText: _t(
+                          'How should we address you?',
+                          'كيف تحب أن نناديك؟',
+                        ),
+                        prefixIcon: const Icon(Icons.person_outline_rounded),
                       ),
                       validator: (value) {
                         final name = value?.trim() ?? '';
@@ -454,6 +513,8 @@ class _AuthFormState extends ConsumerState<_AuthForm> {
                           : TextInputAction.next,
                       decoration: InputDecoration(
                         labelText: _t('Email address', 'البريد الإلكتروني'),
+                        hintText: 'name@example.com',
+                        prefixIcon: const Icon(Icons.alternate_email_rounded),
                       ),
                       validator: _validateEmail,
                       onFieldSubmitted: _mode == _Mode.forgot
@@ -483,6 +544,29 @@ class _AuthFormState extends ConsumerState<_AuthForm> {
                       validator: _validatePassword,
                       newPassword: _newPassword,
                       submit: _submit,
+                    ),
+                  ),
+                if (_newPassword)
+                  _spacing(
+                    _PasswordField(
+                      controller: _confirm,
+                      label: _t(
+                        'Confirm new password',
+                        'أكّد كلمة المرور الجديدة',
+                      ),
+                      enabled: !_busy,
+                      showCaps: _capsLock,
+                      newPassword: true,
+                      submit: _submit,
+                      validator: (value) {
+                        if (_required(value) case final error?) return error;
+                        return value == _password.text
+                            ? null
+                            : _t(
+                                'Passwords do not match.',
+                                'كلمتا المرور غير متطابقتين.',
+                              );
+                      },
                     ),
                   ),
                 if (_newPassword) _spacing(_passwordMeter(context)),
@@ -553,8 +637,48 @@ class _AuthFormState extends ConsumerState<_AuthForm> {
               ),
             ),
           ),
-          const SizedBox(height: 8),
-          Text(_passwordRules, style: Theme.of(context).textTheme.bodySmall),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 12,
+            runSpacing: 6,
+            children: [
+              for (final (ok, en, ar) in [
+                (
+                  value.text.length >= 10,
+                  '10+ characters',
+                  '10 أحرف على الأقل',
+                ),
+                (
+                  _rules[0].hasMatch(value.text),
+                  'Lowercase letter',
+                  'حرف صغير',
+                ),
+                (
+                  _rules[1].hasMatch(value.text),
+                  'Uppercase letter',
+                  'حرف كبير',
+                ),
+                (_rules[2].hasMatch(value.text), 'Number', 'رقم'),
+              ])
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  spacing: 5,
+                  children: [
+                    Icon(
+                      ok ? Icons.check_circle_rounded : Icons.circle_outlined,
+                      size: 17,
+                      color: ok
+                          ? Theme.of(context).colorScheme.primary
+                          : Theme.of(context).colorScheme.outline,
+                    ),
+                    Text(
+                      _t(en, ar),
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  ],
+                ),
+            ],
+          ),
         ],
       );
     },
@@ -607,6 +731,7 @@ class _PasswordFieldState extends State<_PasswordField> {
       onFieldSubmitted: widget.submit == null ? null : (_) => widget.submit!(),
       decoration: InputDecoration(
         labelText: widget.label,
+        prefixIcon: const Icon(Icons.lock_outline_rounded),
         helperText: _focused && widget.showCaps
             ? tr(context, 'Caps Lock is on.', 'مفتاح Caps Lock مفعّل.')
             : null,

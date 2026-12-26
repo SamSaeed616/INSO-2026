@@ -176,7 +176,7 @@ class BillingDetails extends StatelessWidget {
               Text(
                 l(
                   'If your school, coach or organizer distributes access codes, ask them which plan and duration the code covers. Sign in to the account you want to use, then redeem the code in billing when redemption is available. A valid access code does not require a payment card.',
-                  'إذا كانت مدرستك أو مدرّبك أو الجهة المنظّمة توزّع رموز وصول، فاسأل عن الباقة والمدة التي يغطيها الرمز. سجّل الدخول إلى الحساب الذي تريد استخدامه واستبدل الرمز من قسم الفوترة عند إتاحة الاستبدال. لا يتطلب رمز الوصول الصالح بطاقة دفع.',
+                  'إذا كانت مدرستك أو مدربك أو الجهة المنظمة توزع رموز وصول، فاسأل عن الباقة والمدة التي يغطيها الرمز. سجل الدخول إلى الحساب الذي تريد استخدامه واستبدل الرمز من قسم الفوترة عند إتاحة الاستبدال. لا يتطلب رمز الوصول الصالح بطاقة دفع.',
                 ),
               ),
               Wrap(
@@ -203,7 +203,7 @@ class BillingDetails extends StatelessWidget {
                 title: Text(
                   l(
                     'How are annual savings calculated?',
-                    'كيف يُحسب التوفير السنوي؟',
+                    'كيف يحسب التوفير السنوي؟',
                   ),
                 ),
                 childrenPadding: const EdgeInsetsDirectional.fromSTEB(
@@ -216,7 +216,7 @@ class BillingDetails extends StatelessWidget {
                   Text(
                     l(
                       'We compare the published annual price with 12 monthly payments for the same plan. Savings are rounded down to the nearest whole percent.',
-                      'نقارن السعر السنوي المنشور باثنتي عشرة دفعة شهرية للباقة نفسها. نقرّب نسبة التوفير نزولاً إلى أقرب عدد صحيح.',
+                      'نقارن السعر السنوي المنشور باثنتي عشرة دفعة شهرية للباقة نفسها. نقرب نسبة التوفير نزولا إلى أقرب عدد صحيح.',
                     ),
                   ),
                 ],
@@ -238,7 +238,7 @@ class BillingDetails extends StatelessWidget {
                   Text(
                     l(
                       'Confirm the expiry date and eligibility with the issuer. If you still need help, open a Billing & Codes ticket without sharing your full unused code.',
-                      'تحقق من تاريخ الانتهاء وشروط الأهلية مع الجهة المصدرة. إذا احتجت إلى مساعدة، افتح تذكرة من فئة الفوترة والرموز دون مشاركة رمزك غير المستخدم كاملاً.',
+                      'تحقق من تاريخ الانتهاء وشروط الأهلية مع الجهة المصدرة. إذا احتجت إلى مساعدة، افتح تذكرة من فئة الفوترة والرموز دون مشاركة رمزك غير المستخدم كاملا.',
                     ),
                   ),
                 ],

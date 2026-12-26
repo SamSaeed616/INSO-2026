@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/l10n/locale.dart';
 import '../../core/physics/attenuation_engine.dart';
+import 'lab_bench.dart';
 
 part 'mini_lab_chart.dart';
 
@@ -59,7 +60,19 @@ class _LabState {
 
 class _LabController extends Notifier<_LabState> {
   @override
-  _LabState build() => _LabState(Absorber.lead, .4, 4, true, false, false);
+  _LabState build() {
+    final random = math.Random();
+    final material = Absorber.values[random.nextInt(Absorber.values.length)];
+    return _LabState(
+      material,
+      material.hvl * (0.5 + random.nextDouble()),
+      4,
+      true,
+      false,
+      false,
+    );
+  }
+
   void update({
     Absorber? material,
     double? thickness,
@@ -118,8 +131,23 @@ class MiniLab extends ConsumerWidget {
               tr(
                 context,
                 '0.662 MeV · Simulated narrow-beam measurements',
-                '0.662 MeV · قياسات حزمة ضيّقة بالمحاكاة',
+                '0.662 MeV · قياسات حزمة ضيقة بالمحاكاة',
               ),
+            ),
+            const SizedBox(height: 10),
+            Text(
+              tr(
+                context,
+                'Try it: pick a material, move the thickness, and watch how many gamma rays survive to the detector.',
+                'جرب بنفسك: اختر مادة، وحرك السماكة، وراقب كم شعاع غاما ينجو ويصل إلى الكاشف.',
+              ),
+              style: theme.textTheme.bodyLarge,
+            ),
+            const SizedBox(height: 14),
+            LabBench(
+              material: s.material,
+              thickness: s.thickness,
+              rate: s.count / s.seconds,
             ),
             const SizedBox(height: 14),
             Wrap(
@@ -135,11 +163,7 @@ class MiniLab extends ConsumerWidget {
               ],
             ),
             Text(
-              tr(
-                context,
-                'Absorber thickness (cm)',
-                'سُمك المادّة الماصّة (سم)',
-              ),
+              tr(context, 'Absorber thickness (cm)', 'سمك المادة الماصة (سم)'),
             ),
             Slider(
               value: s.thickness,
@@ -147,16 +171,41 @@ class MiniLab extends ConsumerWidget {
               label: s.thickness.toStringAsFixed(2),
               onChanged: (v) => set.update(thickness: v),
             ),
-            Text(
-              '${s.thickness.toStringAsFixed(2)} cm   •   ${(s.count / s.seconds).toStringAsFixed(1)} cps',
-              textDirection: TextDirection.ltr,
-              style: mono,
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                Chip(
+                  avatar: const Icon(Icons.straighten_outlined, size: 18),
+                  label: Text(
+                    '${s.thickness.toStringAsFixed(2)} cm',
+                    textDirection: TextDirection.ltr,
+                    style: mono,
+                  ),
+                ),
+                Chip(
+                  avatar: const Icon(Icons.sensors_outlined, size: 18),
+                  label: Text(
+                    '${(s.count / s.seconds).toStringAsFixed(1)} counts/sec',
+                    textDirection: TextDirection.ltr,
+                    style: mono,
+                  ),
+                ),
+                Chip(
+                  avatar: const Icon(Icons.percent_outlined, size: 18),
+                  label: Text(
+                    tr(
+                      context,
+                      '${((s.count / s.seconds) / 2.18).toStringAsFixed(0)}% transmitted',
+                      'نفاذية ${((s.count / s.seconds) / 2.18).toStringAsFixed(0)}٪',
+                    ),
+                    style: mono,
+                  ),
+                ),
+              ],
             ),
             if (!compact) ...[
               const SizedBox(height: 12),
-              Text(
-                '${tr(context, 'Counting time', 'زمن العدّ')}: ${s.seconds.toStringAsFixed(0)} s',
-              ),
               Slider(
                 value: s.seconds,
                 min: 1,
@@ -179,7 +228,7 @@ class MiniLab extends ConsumerWidget {
                     onSelected: (v) => set.update(noise: v),
                   ),
                   FilterChip(
-                    label: Text(tr(context, 'Linearize', 'تحويل خطّي')),
+                    label: Text(tr(context, 'Linearize', 'تحويل خطي')),
                     selected: s.linear,
                     onSelected: (v) => set.update(linear: v),
                   ),
@@ -194,7 +243,7 @@ class MiniLab extends ConsumerWidget {
                 tr(
                   context,
                   'Weighted fit: background-subtracted log rate',
-                  'الملاءمة الموزونة: لوغاريتم المعدّل بعد طرح الخلفية',
+                  'الملاءمة الموزونة: لوغاريتم المعدل بعد طرح الخلفية',
                 ),
               ),
               if (s.fit case final f?)
@@ -216,10 +265,22 @@ class MiniLab extends ConsumerWidget {
                   tr(context, 'View data table', 'عرض جدول البيانات'),
                 ),
                 children: [
-                  for (final p in s.points)
-                    Text(
-                      '${p.x.toStringAsFixed(2)} cm   •   ${p.y.toStringAsFixed(3)} ${s.linear ? 'ln(cps)' : 'cps'}',
-                      textDirection: TextDirection.ltr,
+                  for (final (i, p) in s.points.indexed)
+                    ListTile(
+                      dense: true,
+                      leading: CircleAvatar(
+                        radius: 14,
+                        child: Text('${i + 1}'),
+                      ),
+                      title: Text(
+                        '${p.x.toStringAsFixed(2)} cm',
+                        textDirection: TextDirection.ltr,
+                      ),
+                      trailing: Text(
+                        '${p.y.toStringAsFixed(1)} ${s.linear ? 'ln(counts/sec)' : 'counts/sec'}',
+                        textDirection: TextDirection.ltr,
+                        style: mono,
+                      ),
                     ),
                 ],
               ),

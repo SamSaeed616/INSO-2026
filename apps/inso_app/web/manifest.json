@@ -1,12 +1,12 @@
 {
-    "name": "inso_app",
-    "short_name": "inso_app",
+    "name": "INSO Forge",
+    "short_name": "INSO Forge",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
+    "background_color": "#070b14",
+    "theme_color": "#0057ff",
+    "description": "Bilingual preparation for the International Nuclear Science Olympiad.",
+    "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
         {
@@ -31,5 +31,7 @@
             "type": "image/png",
             "purpose": "maskable"
         }
-    ]
+    ],
+    "lang": "en",
+    "dir": "auto"
 }

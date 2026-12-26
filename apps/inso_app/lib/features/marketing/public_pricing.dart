@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'public_data.dart';
 import 'public_page_widgets.dart';
 import 'public_pricing_details.dart';
+import 'public_pricing_preview.dart';
 
 class PricingPage extends ConsumerStatefulWidget {
   const PricingPage({super.key});
@@ -17,10 +18,10 @@ class _PricingPageState extends ConsumerState<PricingPage> {
     String l(String en, String ar) => local(context, en, ar);
     return MarketingPage(
       label: l('PLANS & ACCESS', 'الباقات والوصول'),
-      title: l('Choose how you prepare', 'اختر طريقة استعدادك'),
+      title: l('Invest in the way you prepare', 'استثمر في طريقة استعدادك'),
       subtitle: l(
-        'Compare plans, billing periods and ways to access INSO Forge.',
-        'قارن الباقات ودورات الفوترة وطرق الوصول إلى INSO Forge.',
+        'Start free, upgrade when the exam gets serious. Every plan keeps the bilingual lab and the medalist-built path at its centre.',
+        'ابدأ مجانا، وارتق حين يصبح الامتحان جديا. كل باقة تبقي المختبر ثنائي اللغة والمسار الذي بناه الحائز على البرونزية في قلب التجربة.',
       ),
       children: [
         ref
@@ -31,12 +32,12 @@ class _PricingPageState extends ConsumerState<PricingPage> {
                 icon: Icons.cloud_off_outlined,
                 message: l(
                   'Live pricing is unavailable. Preview tiers are not purchase offers.',
-                  'الأسعار الفعلية غير متاحة. الباقات الاستعراضية ليست عروضاً للشراء.',
+                  'الأسعار الفعلية غير متاحة. الباقات الاستعراضية ليست عروضا للشراء.',
                 ),
                 retry: () => ref.invalidate(publicPlans),
               ),
               data: (plans) => plans.isEmpty
-                  ? const _PreviewPlans()
+                  ? const PreviewPlans()
                   : Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       spacing: 20,
@@ -91,15 +92,15 @@ class PricingTeaser extends ConsumerWidget {
                   message: local(
                     context,
                     'Live pricing could not be loaded.',
-                    'تعذّر تحميل الأسعار الفعلية.',
+                    'تعذر تحميل الأسعار الفعلية.',
                   ),
                   retry: () => ref.invalidate(publicPlans),
                 ),
-                const _PreviewPlans(),
+                const PreviewPlans(),
               ],
             ),
             data: (plans) => plans.isEmpty
-                ? const _PreviewPlans()
+                ? const PreviewPlans()
                 : _PlanGrid(
                     plans: plans.take(3).toList(),
                     annual: false,
@@ -114,34 +115,6 @@ class PricingTeaser extends ConsumerWidget {
           'View pricing and access options',
           'عرض الأسعار وخيارات الوصول',
         ),
-      ),
-    ],
-  );
-}
-
-class _PreviewPlans extends StatelessWidget {
-  const _PreviewPlans();
-  @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    spacing: 12,
-    children: [
-      Text(
-        local(
-          context,
-          'Tier preview · No live prices or purchase offers are shown.',
-          'معاينة الباقات · لا تُعرض أسعار فعلية أو عروض شراء.',
-        ),
-      ),
-      PageGrid(
-        children: [
-          for (final (en, ar) in const [
-            ('Free Explorer', 'المستكشف المجاني'),
-            ('Pro Competitor', 'المنافس المحترف'),
-            ('Coach / Team', 'المدرّب / الفريق'),
-          ])
-            PagePanel(child: SectionTitle(local(context, en, ar))),
-        ],
       ),
     ],
   );
@@ -199,7 +172,7 @@ class _PlanCard extends StatelessWidget {
               local(
                 context,
                 'Save $savings% vs. monthly billing',
-                'وفّر $savings٪ مقارنةً بالفوترة الشهرية',
+                'وفر $savings٪ مقارنة بالفوترة الشهرية',
               ),
             ),
           if (description.isNotEmpty) Text(description),

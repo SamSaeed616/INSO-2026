@@ -11,7 +11,7 @@ class AboutPage extends StatelessWidget {
     final pillars = [
       (
         Icons.question_answer_outlined,
-        l('Socratic scaffolding', 'التدرّج السقراطي'),
+        l('Socratic scaffolding', 'التدرج السقراطي'),
         l(
           'Work from a useful question to your own explanation rather than skipping to the answer.',
           'انطلق من سؤال مفيد إلى تفسيرك الخاص بدل القفز إلى الإجابة.',
@@ -19,10 +19,10 @@ class AboutPage extends StatelessWidget {
       ),
       (
         Icons.science_outlined,
-        l('Uncertainty first', 'عدم اليقين أولاً'),
+        l('Uncertainty first', 'عدم اليقين أولا'),
         l(
           'Treat uncertainty, units and assumptions as part of every experimental result.',
-          'تعامل مع عدم اليقين والوحدات والفرضيات بوصفها جزءاً من كل نتيجة تجريبية.',
+          'تعامل مع عدم اليقين والوحدات والفرضيات بوصفها جزءا من كل نتيجة تجريبية.',
         ),
       ),
       (
@@ -46,11 +46,11 @@ class AboutPage extends StatelessWidget {
       label: l('ABOUT INSO FORGE', 'عن INSO Forge'),
       title: l(
         'Learn to reason like a nuclear scientist',
-        'تعلّم التفكير كعالم نووي',
+        'تعلم التفكير كعالم نووي',
       ),
       subtitle: l(
         'Olympiad preparation should build the habits of inquiry, measurement and explanation, not just recognition of familiar questions.',
-        'الإعداد للأولمبياد يبني مهارات الاستقصاء والقياس والتفسير، لا مجرد التعرّف إلى الأسئلة المألوفة.',
+        'الإعداد للأولمبياد يبني مهارات الاستقصاء والقياس والتفسير، لا مجرد التعرف إلى الأسئلة المألوفة.',
       ),
       children: [
         SectionTitle(
@@ -74,6 +74,42 @@ class AboutPage extends StatelessWidget {
           ],
         ),
         const _ExamWeights(),
+        SectionTitle(
+          l('Built from competition experience', 'بنيت من خبرة المسابقة'),
+        ),
+        PagePanel(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: 12,
+            children: [
+              Row(
+                spacing: 12,
+                children: [
+                  const CircleAvatar(
+                    backgroundColor: Color(0xffb45309),
+                    foregroundColor: Colors.white,
+                    child: Icon(Icons.emoji_events),
+                  ),
+                  Expanded(
+                    child: Text(
+                      l(
+                        'The platform’s author is a bronze medalist from last year’s International Nuclear Science Olympiad.',
+                        'مؤلف المنصة حائز على الميدالية البرونزية في أولمبياد العلوم النووية الدولي في العام الماضي.',
+                      ),
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                  ),
+                ],
+              ),
+              Text(
+                l(
+                  'INSO Forge is an independent preparation platform created to pass that experience on. It is not an official INSO programme and is not presented as one; its promise is simpler and more personal — a clear path, honest practice, and feedback you can act on.',
+                  'INSO Forge منصة تحضير مستقلة أنشئت لنقل تلك الخبرة إلى الطلاب. ليست برنامجا رسميا تابعا للأولمبياد ولا تقدم على أنها كذلك؛ وعدها أبسط وأكثر قربا: مسار واضح، وتدريب صادق، وملاحظات تستطيع البناء عليها.',
+                ),
+              ),
+            ],
+          ),
+        ),
         SectionTitle(l('Platform roadmap', 'خارطة طريق المنصة')),
         PagePanel(
           child: Column(

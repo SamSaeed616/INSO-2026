@@ -7,6 +7,7 @@ import '../student_shared/student_api.dart';
 import '../student_shared/student_widgets.dart';
 import 'lab_attenuation.dart';
 import 'lab_half_life.dart';
+import 'lab_intro.dart';
 import 'lab_inverse_square.dart';
 import 'lab_tools.dart';
 import 'lab_uncertainty.dart';
@@ -36,6 +37,8 @@ class _LabPageState extends ConsumerState<LabPage>{
       children:[
         Wrap(spacing:8,runSpacing:6,children:[for(var i=0;i<5;i++)ChoiceChip(avatar:LabGlyph(index:i,size:20),label:Text(labName(context,i)),selected:i==tab,onSelected:(_)=>context.go('/app/lab?tab=$i'))]),
         Align(alignment:AlignmentDirectional.centerEnd,child:TextButton.icon(onPressed:()=>_open(tab),icon:const Icon(Icons.folder_open),label:Text(tr(context,'Saved sessions','الجلسات المحفوظة')))),
+        LabIntro(tab:tab),
+        const SizedBox(height:16),
         KeyedSubtree(key:ValueKey((tab,revision)),child:switch(tab){0=>AttenuationLab(data),1=>InverseSquareLab(data),2=>HalfLifeLab(data),3=>UncertaintyLab(data),_=>UnitsLab(data)}),
       ],
     ));

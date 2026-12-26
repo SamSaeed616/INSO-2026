@@ -2,14 +2,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/l10n/locale.dart';
+import '../../core/widgets/reveal.dart';
+import '../../core/widgets/science_background.dart';
 import '../../core/widgets/smart_math_text.dart';
 import 'hero_art.dart';
+import 'hero_headline.dart';
+import 'isotope_challenge.dart';
 import 'mini_lab.dart';
 import 'public_pages.dart';
 import 'public_shell.dart';
 
 part 'home_bento.dart';
 part 'home_details.dart';
+part 'home_medal.dart';
+part 'home_journey.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key, this.jumpToLab = false});
@@ -55,111 +61,103 @@ class _HomePageState extends State<HomePage> {
       children: [
         OrbitalField(
           child: _Contain(
-            vertical: 72,
-            child: LayoutBuilder(
-              builder: (context, c) {
-                final wide = c.maxWidth >= 900;
-                final copy = Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
+            vertical: 56,
+            child: Column(
+              spacing: 28,
+              children: [
+                const RotatingHeadline(),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 760),
+                  child: Text(
+                    tr(
+                      context,
+                      'INSO Forge is a bilingual preparation platform for the International Nuclear Science Olympiad: lessons that explain, a virtual lab you can touch, timed problems, and a review system that brings your mistakes back until they are fixed.',
+                      'INSO Forge منصة تحضير ثنائية اللغة لأولمبياد العلوم النووية الدولي: دروس تشرح، ومختبر افتراضي تلمسه بيدك، ومسائل مؤقتة، ونظام مراجعة يعيد أخطاءك إليك حتى تصلحها.',
+                    ),
+                    textAlign: TextAlign.center,
+                    style: t.textTheme.titleMedium?.copyWith(height: 1.65),
+                  ),
+                ),
+                Wrap(
+                  spacing: 12,
+                  runSpacing: 10,
+                  alignment: WrapAlignment.center,
                   children: [
-                    Text(
-                      tr(
-                        context,
-                        'NUCLEAR SCIENCE  /  COMPETITION PREPARATION',
-                        'العلوم النووية  /  الاستعداد للمسابقة',
-                      ),
-                      style: t.textTheme.labelLarge,
+                    GradientAction(
+                      label: tr(context, 'Start free', 'ابدأ مجانا'),
+                      onPressed: () => context.go('/register'),
                     ),
-                    const SizedBox(height: 16),
-                    Text(
-                      tr(
-                        context,
-                        'Understand the theory.\nThink like an experimentalist.',
-                        'افهم النظرية.\nوفكّر كباحث تجريبي.',
-                      ),
-                      style: wide
-                          ? t.textTheme.displayMedium
-                          : t.textTheme.headlineLarge,
-                    ),
-                    const SizedBox(height: 16),
-                    ShaderMask(
-                      blendMode: BlendMode.srcIn,
-                      shaderCallback: publicGradient.createShader,
-                      child: Text(
-                        tr(
-                          context,
-                          '70% Theory + 30% Experimental',
-                          '٧٠٪ نظري + ٣٠٪ تجريبي',
-                        ),
-                        style: t.textTheme.headlineSmall?.copyWith(
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-                    Text(
-                      tr(
-                        context,
-                        'Explore the bilingual workspace and test how radiation changes as it passes through different materials.',
-                        'استكشف المنصّة ثنائية اللغة وجرّب كيف يتغيّر الإشعاع عند مروره عبر مواد مختلفة.',
-                      ),
-                      style: t.textTheme.titleMedium,
-                    ),
-                    const SizedBox(height: 24),
-                    Wrap(
-                      spacing: 12,
-                      runSpacing: 8,
-                      children: [
-                        GradientAction(
-                          label: tr(context, 'Start free', 'ابدأ مجانًا'),
-                          onPressed: () => context.go('/register'),
-                        ),
-                        OutlinedButton(
-                          onPressed: () {
-                            if (widget.jumpToLab) {
-                              _jump();
-                            } else {
-                              context.go('/#live-lab');
-                            }
-                          },
-                          child: Text(
-                            tr(
-                              context,
-                              'Try the virtual lab',
-                              'جرّب المختبر الافتراضي',
-                            ),
-                          ),
-                        ),
-                      ],
+                    OutlinedButton(
+                      onPressed: () => context.go('/pricing'),
+                      child: Text(tr(context, 'See plans', 'اطلع على الباقات')),
                     ),
                   ],
-                );
-                return wide
-                    ? Row(
-                        children: [
-                          Expanded(child: copy),
-                          const SizedBox(width: 40),
-                          const Expanded(child: MiniLab(compact: true)),
-                        ],
-                      )
-                    : Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          copy,
-                          const SizedBox(height: 28),
-                          const MiniLab(compact: true),
-                        ],
-                      );
-              },
+                ),
+                LayoutBuilder(
+                  builder: (context, c) {
+                    final wide = c.maxWidth >= 900;
+                    final why = _WhySubscribe();
+                    return wide
+                        ? Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            spacing: 20,
+                            children: [
+                              const Expanded(
+                                flex: 3,
+                                child: IsotopeChallenge(),
+                              ),
+                              Expanded(flex: 2, child: why),
+                            ],
+                          )
+                        : Column(
+                            spacing: 20,
+                            children: [const IsotopeChallenge(), why],
+                          );
+                  },
+                ),
+              ],
             ),
           ),
         ),
-        const _Contain(child: _Bento()),
-        const _Contain(child: _Blueprint()),
-        _Contain(key: _lab, child: const MiniLab()),
-        const _Contain(child: _Comparison()),
-        const _Contain(child: PricingTeaser()),
+        const _Contain(
+          child: Reveal(child: SectionBand(child: _Curriculum())),
+        ),
+        const _Contain(child: Reveal(child: _Method())),
+        const _Contain(child: Reveal(child: _Bento())),
+        const _Contain(child: Reveal(child: _Medalist())),
+        const _Contain(child: Reveal(child: _Blueprint())),
+        _Contain(
+          key: _lab,
+          child: Reveal(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 16,
+              children: [
+                Text(
+                  tr(
+                    context,
+                    'Inside the virtual lab',
+                    'داخل المختبر الافتراضي',
+                  ),
+                  style: t.textTheme.headlineMedium,
+                ),
+                Text(
+                  tr(
+                    context,
+                    'This is one of five experiments. You choose the material, set the thickness, collect counts, fit the model, and report the half-value layer with its uncertainty.',
+                    'هذه واحدة من خمس تجارب. تختار المادة، وتضبط السماكة، وتجمع العدات، وتطابق النموذج، وتذكر سماكة النصف مع عدم اليقين.',
+                  ),
+                  style: t.textTheme.bodyLarge,
+                ),
+                const MiniLab(),
+              ],
+            ),
+          ),
+        ),
+        const _Contain(
+          child: Reveal(child: SectionBand(child: _Comparison())),
+        ),
+        const _Contain(child: Reveal(child: PricingTeaser())),
         _Contain(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -199,7 +197,7 @@ class _HomePageState extends State<HomePage> {
                         style: t.textTheme.headlineMedium,
                       ),
                       GradientAction(
-                        label: tr(context, 'Create an account', 'أنشئ حسابًا'),
+                        label: tr(context, 'Create an account', 'أنشئ حسابا'),
                         onPressed: () => context.go('/register'),
                       ),
                     ],

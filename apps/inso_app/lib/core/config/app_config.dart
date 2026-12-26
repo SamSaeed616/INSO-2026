@@ -6,16 +6,16 @@ abstract final class AppConfig {
   );
   static const roadmap = [
     (
-      en: 'Available: public attenuation mini-lab and bilingual access',
-      ar: 'متاح: مختبر التوهين المصغّر والوصول بلغتين',
+      en: 'Available: bilingual lessons, problems, virtual labs, and exam training',
+      ar: 'متاح: دروس ومسائل ومختبرات افتراضية وتدريب امتحانات بلغتين',
     ),
     (
-      en: 'Planned: full lab suite, study workspace, and guided review',
-      ar: 'قيد التخطيط: مختبرات كاملة ومساحة دراسة ومراجعة موجّهة',
+      en: 'Growing: richer content packs and deeper guided review',
+      ar: 'قيد التوسّع: حزم محتوى أغنى ومراجعة موجّهة أعمق',
     ),
     (
-      en: 'Planned: optional AI tutoring and editorial tools',
-      ar: 'قيد التخطيط: مساعد تعليمي اختياري وأدوات التحرير',
+      en: 'Available: optional AI guidance and editorial tools',
+      ar: 'متاح: إرشاد ذكي اختياري وأدوات تحرير',
     ),
   ];
   static const editions = [2024, 2025, 2026, 2027];

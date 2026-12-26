@@ -46,7 +46,7 @@ class UncertaintyLab extends StatelessWidget {
           for(final entry in result.contributionsPercent.entries)
             Padding(padding:const EdgeInsetsDirectional.only(bottom:6),child:Row(children:[
               SizedBox(width:72,child:Text(entry.key,overflow:TextOverflow.ellipsis)),
-              Expanded(child:Directionality(textDirection:TextDirection.ltr,child:SizedBox(height:26,child:BarChart(BarChartData(rotationQuarterTurns:1,minY:0,maxY:100,gridData:const FlGridData(show:false),titlesData:const FlTitlesData(show:false),borderData:FlBorderData(show:false),barGroups:[BarChartGroupData(x:0,barRods:[BarChartRodData(toY:entry.value,color:plotInk(context),width:10)])]))))),
+              Expanded(child:Directionality(textDirection:TextDirection.ltr,child:SizedBox(height:26,child:BarChart(duration:Duration.zero,BarChartData(rotationQuarterTurns:1,minY:0,maxY:100,gridData:const FlGridData(show:false),titlesData:const FlTitlesData(show:false),borderData:FlBorderData(show:false),barGroups:[BarChartGroupData(x:0,barRods:[BarChartRodData(toY:entry.value,color:plotInk(context),width:10)])]))))),
               SizedBox(width:70,child:Text('${entry.value.toStringAsFixed(1)}%',style:tabular,textAlign:TextAlign.end)),
             ])),
         ],

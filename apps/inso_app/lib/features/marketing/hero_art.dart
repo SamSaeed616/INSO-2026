@@ -12,7 +12,7 @@ class _OrbitalFieldState extends State<OrbitalField>
     with SingleTickerProviderStateMixin {
   late final AnimationController _phase = AnimationController(
     vsync: this,
-    duration: const Duration(seconds: 18),
+    duration: const Duration(seconds: 30),
   );
   final _pointer = ValueNotifier(Offset.zero);
   @override
@@ -38,9 +38,14 @@ class _OrbitalFieldState extends State<OrbitalField>
     final dark = Theme.of(context).brightness == Brightness.dark;
     return MouseRegion(
       onHover: (e) {
-        if (!MediaQuery.disableAnimationsOf(context)) {
-          _pointer.value = e.localPosition;
-        }
+        if (MediaQuery.disableAnimationsOf(context)) return;
+        // Quantize pointer movement so the decorative painter does not
+        // repaint for every sub-pixel mouse event.
+        final next = Offset(
+          (e.localPosition.dx / 18).round() * 18,
+          (e.localPosition.dy / 18).round() * 18,
+        );
+        if (next != _pointer.value) _pointer.value = next;
       },
       onExit: (_) => _pointer.value = Offset.zero,
       child: Stack(
@@ -67,7 +72,6 @@ class _FieldPainter extends CustomPainter {
   final bool dark;
   @override
   void paint(Canvas canvas, Size size) {
-    final bounds = Offset.zero & size;
     final shift = pointer.value == Offset.zero
         ? Offset.zero
         : (pointer.value - size.center(Offset.zero)) * .035;
@@ -90,8 +94,9 @@ class _FieldPainter extends CustomPainter {
         size.width * .27,
       ),
     ]) {
-      canvas.drawRect(
-        bounds,
+      canvas.drawCircle(
+        center,
+        r,
         Paint()
           ..shader = RadialGradient(
             colors: [
@@ -107,7 +112,7 @@ class _FieldPainter extends CustomPainter {
       ..strokeWidth = 1;
     for (var i = 0; i < 6; i++) {
       final path = Path();
-      for (var x = 0.0; x <= size.width; x += 12) {
+      for (var x = 0.0; x <= size.width; x += 26) {
         final y =
             size.height * .65 +
             i * 14 +

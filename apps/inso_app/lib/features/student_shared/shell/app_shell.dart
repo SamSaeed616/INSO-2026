@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../account/settings_page.dart';
 import '../../../core/l10n/locale.dart';
+import '../../../core/widgets/science_background.dart';
 import '../../auth/auth_controller.dart';
 import '../student_api.dart';
 import '../student_widgets.dart';
@@ -79,12 +80,12 @@ class _AppShellState extends ConsumerState<AppShell> {
             PopupMenuItem(value:'logout',child:Text(tr(context,'Sign out','تسجيل الخروج'))),
           ]),
         ]),
-      body:Row(children:[
+      body:ScienceBackdrop(child:Row(children:[
         if(wide) ...[AnimatedContainer(duration:forgeMotion,curve:Curves.easeOutCubic,width:compact?68:224,child:nav(compact,false)),const VerticalDivider(width:1)],
         Expanded(child:Column(children:[
           if(offline) Material(color:Theme.of(context).colorScheme.secondaryContainer,child:ListTile(dense:true,leading:const Icon(Icons.cloud_off_outlined),title:Text(tr(context,'API offline · local tools still work','الخادم غير متصل · الأدوات المحلية تعمل')),trailing:IconButton(onPressed:()=>ref.invalidate(summaryProvider),tooltip:tr(context,'Retry','إعادة المحاولة'),icon:const Icon(Icons.refresh)))),
           Expanded(child:MediaQuery(data:MediaQuery.of(context).copyWith(textScaler:TextScaler.linear(MediaQuery.textScalerOf(context).scale(1)*ref.watch(studentFontScale))),child:widget.child)),
         ])),
-      ]));
+      ])));
   }
 }
