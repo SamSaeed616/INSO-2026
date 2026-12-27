@@ -1,0 +1,69 @@
+{
+  "units": [
+    {
+      "slug": "section1-foundations",
+      "title": {
+        "en": "Foundations & Structure",
+        "ar": "الأساسيات والبنية"
+      },
+      "topics": [
+        {
+          "slug": "si-units",
+          "level": "beginner"
+        },
+        {
+          "slug": "maths-toolkit",
+          "level": "beginner"
+        },
+        {
+          "slug": "uncertainty",
+          "level": "intermediate"
+        },
+        {
+          "slug": "electrostatics",
+          "level": "beginner"
+        },
+        {
+          "slug": "magnetism",
+          "level": "intermediate"
+        },
+        {
+          "slug": "relativity",
+          "level": "advanced"
+        },
+        {
+          "slug": "inside-atom",
+          "level": "beginner"
+        },
+        {
+          "slug": "atomic-models",
+          "level": "beginner"
+        },
+        {
+          "slug": "atomic-electrons",
+          "level": "intermediate"
+        },
+        {
+          "slug": "the-nucleus",
+          "level": "intermediate"
+        },
+        {
+          "slug": "isotopes",
+          "level": "beginner"
+        },
+        {
+          "slug": "binding-energy",
+          "level": "advanced"
+        },
+        {
+          "slug": "periodic-table",
+          "level": "beginner"
+        },
+        {
+          "slug": "particle-basics",
+          "level": "advanced"
+        }
+      ]
+    }
+  ]
+}
