@@ -39,6 +39,14 @@ export async function studentRoutes(app: FastifyInstance) {
     authenticated.set(request, requireRoles(await loadUser(request), ROLES));
   });
   const user = (request: FastifyRequest) => authenticated.get(request)!;
+  // Paid content gate: full bodies need an active plan or an admin role.
+  // Free trial sees only `sample-` slugs; there is no download endpoint.
+  const entitled = (request: FastifyRequest, slugName: string) => {
+    const u = user(request);
+    if (slugName.startsWith('sample-')) return true;
+    if (u.role !== 'STUDENT') return true;
+    return Boolean(u.planId && (!u.planExpiresAt || new Date(u.planExpiresAt) > new Date()));
+  };
 
   app.get('/lessons', async (request) => {
     const { q, topic, limit, offset } = contentQuery.parse(request.query);
@@ -54,7 +62,11 @@ export async function studentRoutes(app: FastifyInstance) {
       progress: lessonProgress.progress, completed: lessonProgress.completed }).from(lessons)
       .leftJoin(lessonProgress, and(eq(lessonProgress.lessonId, lessons.id), eq(lessonProgress.userId, user(request).id)))
       .where(and(eq(lessons.status, 'published'), eq(lessons.slug, name)));
-    return assertFound(lesson);
+    const found = assertFound(lesson);
+    if (!entitled(request, name)) {
+      throw new HttpError(403, 'PLAN_REQUIRED', 'This lesson is part of the subscription.');
+    }
+    return found;
   });
   app.post('/lessons/:id/progress', async (request) => {
     const { id: lessonId } = idInput.parse(request.params);
@@ -80,6 +92,9 @@ export async function studentRoutes(app: FastifyInstance) {
     const { slug: name } = slugInput.parse(request.params);
     const [problem] = await db.select({ ...problemSummary, parts: problems.parts }).from(problems)
       .where(and(eq(problems.slug, name), eq(problems.status, 'published')));
+    if (!entitled(request, name)) {
+      throw new HttpError(403, 'PLAN_REQUIRED', 'This problem is part of the subscription.');
+    }
     const { parts, ...metadata } = assertFound(problem);
     return { ...metadata, parts: parseParts(parts).map((part) => ({ ...publicPart(part), hints: part.hints })) };
   });

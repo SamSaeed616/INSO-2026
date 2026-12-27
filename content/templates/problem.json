@@ -1,0 +1,28 @@
+{
+  "slug": "sample-problem-slug",
+  "topicSlug": "existing-topic-slug",
+  "track": "theory",
+  "year": null,
+  "difficulty": 3,
+  "title": { "en": "Problem title", "ar": "عنوان المسألة" },
+  "parts": [
+    {
+      "key": "a",
+      "prompt": {
+        "en": "Part (a) prompt with $math$ inline.",
+        "ar": "نص الجزء (أ) مع $math$ ضمن النص."
+      },
+      "hints": [
+        { "en": "First nudge.", "ar": "تلميح أول." },
+        { "en": "Stronger hint.", "ar": "تلميح أقوى." }
+      ],
+      "answer": { "value": 0, "tolerancePercent": 2, "unit": "s", "sigFigs": 3 },
+      "maxPoints": 4,
+      "rubric": [
+        { "key": "setup", "points": 2, "label": { "en": "Correct setup", "ar": "إعداد صحيح" } },
+        { "key": "result", "points": 2, "label": { "en": "Result with unit", "ar": "نتيجة مع الوحدة" } }
+      ]
+    }
+  ],
+  "status": "draft"
+}
