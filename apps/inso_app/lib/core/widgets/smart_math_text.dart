@@ -21,10 +21,14 @@ class SmartMathText extends StatelessWidget {
       final (icon, color) = switch (kind) {
         'TRAP' || 'فخ' => (Icons.warning_amber_rounded, t.colorScheme.error),
         'LAB' || 'مختبر' => (Icons.science_outlined, t.colorScheme.secondary),
-        'CHECK' ||
-        'تحقق' => (Icons.fact_check_outlined, t.colorScheme.tertiary),
-        'GOLD' ||
-        'ذهب' => (Icons.emoji_events_outlined, const Color(0xffb8860b)),
+        'CHECK' || 'تحقق' => (
+          Icons.fact_check_outlined,
+          t.colorScheme.tertiary,
+        ),
+        'GOLD' || 'ذهب' => (
+          Icons.emoji_events_outlined,
+          const Color(0xffb8860b),
+        ),
         _ => (Icons.lightbulb_outline_rounded, t.colorScheme.primary),
       };
       return Container(
@@ -33,16 +37,16 @@ class SmartMathText extends StatelessWidget {
         decoration: BoxDecoration(
           color: color.withValues(alpha: .08),
           borderRadius: BorderRadius.circular(16),
-          border: BorderDirectional(start: BorderSide(color: color, width: 4)),
+          border: BorderDirectional(
+            start: BorderSide(color: color, width: 4),
+          ),
         ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: 12,
           children: [
             Icon(icon, color: color),
-            Expanded(
-              child: SmartMathText(text.trimLeft().substring(match.end)),
-            ),
+            Expanded(child: SmartMathText(text.trimLeft().substring(match.end))),
           ],
         ),
       );
@@ -61,6 +65,7 @@ class SmartMathText extends StatelessWidget {
             child: Math.tex(
               span[1] ?? span[2]!,
               mathStyle: span[1] == null ? MathStyle.text : MathStyle.display,
+              textScaleFactor: span[1] == null ? 1.25 : 1.45,
               onErrorFallback: (_) => Text(span[0]!),
             ),
           ),

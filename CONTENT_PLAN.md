@@ -160,3 +160,12 @@ bilingual Arabic + English. Target ≈ 300 files total.
 2. Rewrite into platform templates: lesson.md, question.md (detailed explanations), problem.json (hint ladders + rubric), exam.md.
 3. Bilingual AR/EN, LaTeX, callout cards; validate with content commands; publish to local preview.
 4. Razan reviews scientific accuracy section by section before the next section starts.
+
+## Design & platform decisions (2026-12-27, approved by Razan)
+- Model lesson v2 (binding energy, Arabic) APPROVED as writing standard: long, human, detailed, single-language files, no cross-section leakage.
+- Remaining ~40 Section-1 files to be generated in that style ONLY after Razan directs start.
+- File design: strong present color distribution without distraction, decorative frame (files will be downloadable).
+- Platform: white background with vivid elegant colors instead of current design.
+- Text selection in platform: user selects phrase -> save as note (AI-organized) + ask AI about it directly.
+- Proton Pass autofill on login FAILED (login itself works) — fix required.
+- Equations: much is not real LaTeX; fix rendering and increase display size (currently too small).

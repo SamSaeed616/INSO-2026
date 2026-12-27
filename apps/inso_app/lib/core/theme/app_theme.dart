@@ -8,10 +8,10 @@ ThemeData insoTheme(Brightness brightness, Locale locale) {
     brightness: brightness,
   );
   final scheme = seed.copyWith(
-    primary: dark ? const Color(0xff7aa7ff) : const Color(0xff0057ff),
-    secondary: dark ? const Color(0xff67e8f9) : const Color(0xff0891b2),
-    tertiary: dark ? const Color(0xffc4b5fd) : const Color(0xff6d28d9),
-    surface: dark ? const Color(0xff0c1526) : const Color(0xfffffdf8),
+    primary: dark ? const Color(0xff7aa7ff) : const Color(0xff0047ff),
+    secondary: dark ? const Color(0xff67e8f9) : const Color(0xff00a6c8),
+    tertiary: dark ? const Color(0xffc4b5fd) : const Color(0xfff59e0b),
+    surface: dark ? const Color(0xff0c1526) : Colors.white,
     surfaceContainerLow: dark
         ? const Color(0xff0e1728)
         : const Color(0xfff1f5f9),
@@ -24,7 +24,7 @@ ThemeData insoTheme(Brightness brightness, Locale locale) {
     fontFamily: ar ? 'IBM Plex Sans Arabic' : 'Plus Jakarta Sans',
     scaffoldBackgroundColor: dark
         ? const Color(0xff050914)
-        : const Color(0xfff6f1e7),
+        : Colors.white,
     visualDensity: VisualDensity.standard,
   );
   final display = ar ? 'IBM Plex Sans Arabic' : 'Space Grotesk';
