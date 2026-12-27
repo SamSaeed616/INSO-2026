@@ -7,40 +7,42 @@ title:
   ar: الكهرباء الساكنة للفيزياء النووية
 ---
 :::en
-## The hook
-Coulomb's law runs the atom and every accelerator.
+> [!IDEA] Level: beginner · Section 1: Foundations & Structure. This lesson is one link in a chain: units, maths, then the atom itself.
 
-> [!IDEA] Level: beginner. Master this and the next lesson opens.
+## Coulomb and potential
+$F=\frac{1}{4\pi\varepsilon_0}\frac{q_1q_2}{r^2}$ with $\frac{1}{4\pi\varepsilon_0}=8.99\times10^9$. Potential energy $U=qV$; an electron through 1 V gains 1 eV — that is the definition.
 
-## The idea
-$F=\frac{1}{4\pi\varepsilon_0}\frac{q_1q_2}{r^2}$, potential energy $U=qV$.
-
+## Closest approach
+An alpha fired at a nucleus stops when kinetic energy becomes Coulomb potential: the classic nuclear-size estimate.
 ## Worked example
-Apply the relation above with units written at every step; check the size of the answer before trusting it.
+Alpha (5 MeV) on gold ($Z=79$): $r_{min}=\frac{2\cdot79\cdot1.44\,\text{MeV fm}}{5\,\text{MeV}}\approx46$ fm.
 
-> [!TRAP] Dropping units mid-calculation is the number one mark-loser at INSO.
+> [!TRAP] Forgetting alpha charge is 2e, not e.
 
 ## Check yourself
-State the key relation from memory and one situation where it fails.
+1. State the key relation and define every symbol with units.
+2. Estimate the answer before calculating; compare orders of magnitude.
+3. Name one exam situation where this idea earns marks.
 
-> [!GOLD] Challenge: derive the relation, do not just recall it.
+> [!GOLD] Challenge: derive it, graph it, or find where it breaks. Gold answers show the reasoning, not just the number.
 :::
 :::ar
-## الخطاف
-قانون كولوم يحكم الذرة وكل مسرع.
+> [!فكرة] المستوى: beginner · القسم الأول: الأساسيات والبنية. هذا الدرس حلقة في سلسلة: الوحدات، الرياضيات، ثم الذرة نفسها.
 
-> [!فكرة] المستوى: beginner. أتقن هذا ويفتح الدرس التالي.
+## كولوم والجهد
+$F=\frac{1}{4\pi\varepsilon_0}\frac{q_1q_2}{r^2}$ وطاقة الوضع $U=qV$؛ إلكترون عبر 1 فولت يكسب 1 eV بالتعريف.
 
-## الفكرة
-$F=rac{1}{4\piarepsilon_0}rac{q_1q_2}{r^2}$ وطاقة الوضع $U=qV$.
-
+## أقرب اقتراب
+ألفا نحو نواة تتوقف عندما تتحول طاقتها الحركية إلى طاقة وضع كولومية.
 ## مثال محلول
-طبق العلاقة أعلاه مع كتابة الوحدات في كل خطوة، وتحقق من حجم الجواب قبل الوثوق به.
+ألفا 5 MeV على ذهب: أقرب اقتراب حوالي 46 fm.
 
-> [!فخ] إسقاط الوحدات وسط الحساب هو الخسارة الأولى للعلامات في الأولمبياد.
+> [!فخ] نسيان أن شحنة ألفا 2e لا e.
 
 ## تحقق بنفسك
-اذكر العلاقة الأساسية من ذاكرتك وحالة واحدة تفشل فيها.
+1. اذكر العلاقة الأساسية وعرف كل رمز مع وحدته.
+2. قدر الجواب قبل الحساب وقارن رتب الحجم.
+3. سم حالة امتحانية واحدة تكسب فيها هذه الفكرة علامات.
 
-> [!ذهب] تحدي: اشتق العلاقة، لا تكتف بتذكرها.
+> [!ذهب] تحدي: اشتقها أو ارسمها أو جد أين تنكسر. إجابات الذهب تظهر الاستدلال لا الرقم فقط.
 :::

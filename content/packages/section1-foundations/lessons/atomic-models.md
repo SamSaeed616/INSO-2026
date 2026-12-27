@@ -7,40 +7,42 @@ title:
   ar: النماذج الذرية وبور
 ---
 :::en
-## The hook
-From plum pudding to quantized orbits: why atoms emit lines, not rainbows.
+> [!IDEA] Level: beginner · Section 1: Foundations & Structure. This lesson is one link in a chain: units, maths, then the atom itself.
 
-> [!IDEA] Level: beginner. Master this and the next lesson opens.
+## Why models changed
+Thomson, Rutherford scattering, then Bohr quantization: each model died by an experiment it could not explain.
 
-## The idea
-$E_n=-13.6/n^2$ eV for hydrogen.
-
+## Hydrogen levels
+$E_n=-13.6/n^2$ eV. Photon energy is the difference between levels: the Balmer series is visible light.
 ## Worked example
-Apply the relation above with units written at every step; check the size of the answer before trusting it.
+Transition $n=3\to2$: $\Delta E=1.89$ eV, red light 656 nm.
 
-> [!TRAP] Dropping units mid-calculation is the number one mark-loser at INSO.
+> [!TRAP] Bohr works for hydrogen-like only; do not apply to uranium.
 
 ## Check yourself
-State the key relation from memory and one situation where it fails.
+1. State the key relation and define every symbol with units.
+2. Estimate the answer before calculating; compare orders of magnitude.
+3. Name one exam situation where this idea earns marks.
 
-> [!GOLD] Challenge: derive the relation, do not just recall it.
+> [!GOLD] Challenge: derive it, graph it, or find where it breaks. Gold answers show the reasoning, not just the number.
 :::
 :::ar
-## الخطاف
-من نموذج الحلوى إلى المدارات المكممة: لماذا تصدر الذرات خطوطا لا أقواس قزح.
+> [!فكرة] المستوى: beginner · القسم الأول: الأساسيات والبنية. هذا الدرس حلقة في سلسلة: الوحدات، الرياضيات، ثم الذرة نفسها.
 
-> [!فكرة] المستوى: beginner. أتقن هذا ويفتح الدرس التالي.
+## لماذا تغيرت النماذج
+طومسون ثم تشتت رذرفورد ثم تكميم بور: كل نموذج مات بتجربة لم يفسرها.
 
-## الفكرة
-$E_n=-13.6/n^2$ eV للهيدروجين.
-
+## مستويات الهيدروجين
+$E_n=-13.6/n^2$ eV وطاقة الفوتون فرق المستويات.
 ## مثال محلول
-طبق العلاقة أعلاه مع كتابة الوحدات في كل خطوة، وتحقق من حجم الجواب قبل الوثوق به.
+انتقال 3 إلى 2: طاقة 1.89 eV ضوء أحمر 656 نانومتر.
 
-> [!فخ] إسقاط الوحدات وسط الحساب هو الخسارة الأولى للعلامات في الأولمبياد.
+> [!فخ] بور يعمل للهيدروجين فقط، لا تطبقه على اليورانيوم.
 
 ## تحقق بنفسك
-اذكر العلاقة الأساسية من ذاكرتك وحالة واحدة تفشل فيها.
+1. اذكر العلاقة الأساسية وعرف كل رمز مع وحدته.
+2. قدر الجواب قبل الحساب وقارن رتب الحجم.
+3. سم حالة امتحانية واحدة تكسب فيها هذه الفكرة علامات.
 
-> [!ذهب] تحدي: اشتق العلاقة، لا تكتف بتذكرها.
+> [!ذهب] تحدي: اشتقها أو ارسمها أو جد أين تنكسر. إجابات الذهب تظهر الاستدلال لا الرقم فقط.
 :::

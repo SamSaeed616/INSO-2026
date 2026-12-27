@@ -1,0 +1,24 @@
+{
+  "slug": "bohr-photon",
+  "topicSlug": "section1-foundations",
+  "level": "intermediate",
+  "title": {
+    "en": "Bohr Photon",
+    "ar": "bohr-photon"
+  },
+  "parts": [
+    {
+      "prompt": {
+        "en": "Hydrogen n=4 to n=2 photon energy and wavelength.",
+        "ar": "فوتون هيدروجين من 4 إلى 2: الطاقة وطول الموجة."
+      },
+      "hints": [
+        {
+          "en": "Write units first, estimate magnitude, then calculate.",
+          "ar": "اكتب الوحدات أولا وقدر الحجم ثم احسب."
+        }
+      ],
+      "maxPoints": 10
+    }
+  ]
+}

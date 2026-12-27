@@ -1,0 +1,24 @@
+{
+  "slug": "quark-charge",
+  "topicSlug": "section1-foundations",
+  "level": "intermediate",
+  "title": {
+    "en": "Quark Charge",
+    "ar": "quark-charge"
+  },
+  "parts": [
+    {
+      "prompt": {
+        "en": "Show proton and neutron charges from quark charges; explain beta-minus.",
+        "ar": "أظهر شحنتي البروتون والنترون واشرح بيتا ناقص."
+      },
+      "hints": [
+        {
+          "en": "Write units first, estimate magnitude, then calculate.",
+          "ar": "اكتب الوحدات أولا وقدر الحجم ثم احسب."
+        }
+      ],
+      "maxPoints": 10
+    }
+  ]
+}

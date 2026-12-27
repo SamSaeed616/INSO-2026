@@ -7,40 +7,48 @@ title:
   ar: الكتلة وطاقة الربط
 ---
 :::en
-## The hook
-The binding curve explains fission, fusion, and why iron is the end of the line.
+> [!IDEA] Level: advanced · Section 1: Foundations & Structure. This lesson is one link in a chain: units, maths, then the atom itself.
 
-> [!IDEA] Level: advanced. Master this and the next lesson opens.
+## Mass defect
+A nucleus weighs less than its parts: $B=[Zm_p+Nm_n-M]c^2$. That missing mass is the binding energy.
 
-## The idea
-$B=[Zm_p+Nm_n-M]c^2$, peak $\approx8.8$ MeV/nucleon at iron.
+## The curve
+Binding per nucleon peaks at iron (8.8 MeV). Splitting heavy nuclei or fusing light ones moves up the curve and releases energy.
+
+![diagram](assets/binding-curve.svg)
 
 ## Worked example
-Apply the relation above with units written at every step; check the size of the answer before trusting it.
+He-4: mass defect 0.0304 u, $B=28.3$ MeV, 7.07 MeV/nucleon.
 
-> [!TRAP] Dropping units mid-calculation is the number one mark-loser at INSO.
+> [!TRAP] Atomic masses include electrons; balance them in Q-value sums.
 
 ## Check yourself
-State the key relation from memory and one situation where it fails.
+1. State the key relation and define every symbol with units.
+2. Estimate the answer before calculating; compare orders of magnitude.
+3. Name one exam situation where this idea earns marks.
 
-> [!GOLD] Challenge: derive the relation, do not just recall it.
+> [!GOLD] Challenge: derive it, graph it, or find where it breaks. Gold answers show the reasoning, not just the number.
 :::
 :::ar
-## الخطاف
-منحنى الربط يفسر الانشطار والاندماج ولماذا الحديد نهاية الخط.
+> [!فكرة] المستوى: advanced · القسم الأول: الأساسيات والبنية. هذا الدرس حلقة في سلسلة: الوحدات، الرياضيات، ثم الذرة نفسها.
 
-> [!فكرة] المستوى: advanced. أتقن هذا ويفتح الدرس التالي.
+## نقص الكتلة
+النواة أخف من أجزائها والفرق هو طاقة الربط.
 
-## الفكرة
-$B=[Zm_p+Nm_n-M]c^2$ والذروة $pprox8.8$ MeV لكل نكليون عند الحديد.
+## المنحنى
+طاقة الربط لكل نكليون تبلغ ذروتها عند الحديد. شطر الثقيلة أو دمج الخفيفة يحرر طاقة.
+
+![diagram](assets/binding-curve.svg)
 
 ## مثال محلول
-طبق العلاقة أعلاه مع كتابة الوحدات في كل خطوة، وتحقق من حجم الجواب قبل الوثوق به.
+هيليوم-4: طاقة ربط 28.3 MeV أي 7.07 لكل نكليون.
 
-> [!فخ] إسقاط الوحدات وسط الحساب هو الخسارة الأولى للعلامات في الأولمبياد.
+> [!فخ] الكتل الذرية تشمل الإلكترونات؛ وازنها في حسابات Q.
 
 ## تحقق بنفسك
-اذكر العلاقة الأساسية من ذاكرتك وحالة واحدة تفشل فيها.
+1. اذكر العلاقة الأساسية وعرف كل رمز مع وحدته.
+2. قدر الجواب قبل الحساب وقارن رتب الحجم.
+3. سم حالة امتحانية واحدة تكسب فيها هذه الفكرة علامات.
 
-> [!ذهب] تحدي: اشتق العلاقة، لا تكتف بتذكرها.
+> [!ذهب] تحدي: اشتقها أو ارسمها أو جد أين تنكسر. إجابات الذهب تظهر الاستدلال لا الرقم فقط.
 :::

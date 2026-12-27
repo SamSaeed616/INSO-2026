@@ -7,40 +7,42 @@ title:
   ar: الإلكترونات الذرية والأشعة السينية
 ---
 :::en
-## The hook
-Shells, binding energies, and the characteristic X-rays detectors love.
+> [!IDEA] Level: intermediate · Section 1: Foundations & Structure. This lesson is one link in a chain: units, maths, then the atom itself.
 
-> [!IDEA] Level: intermediate. Master this and the next lesson opens.
+## Shells and binding
+K shell binding grows with $Z^2$ (Moseley). Knocking out a K electron produces characteristic X-rays — a fingerprint of the element.
 
-## The idea
-Moseley's law links X-ray frequency to $Z^2$.
-
+## Auger vs X-ray
+The vacancy fills by X-ray emission or Auger electron; light elements prefer Auger.
 ## Worked example
-Apply the relation above with units written at every step; check the size of the answer before trusting it.
+Molybdenum K-alpha is 17.5 keV, used in mammography.
 
-> [!TRAP] Dropping units mid-calculation is the number one mark-loser at INSO.
+> [!TRAP] Characteristic X-rays come from electrons, gamma from nucleus.
 
 ## Check yourself
-State the key relation from memory and one situation where it fails.
+1. State the key relation and define every symbol with units.
+2. Estimate the answer before calculating; compare orders of magnitude.
+3. Name one exam situation where this idea earns marks.
 
-> [!GOLD] Challenge: derive the relation, do not just recall it.
+> [!GOLD] Challenge: derive it, graph it, or find where it breaks. Gold answers show the reasoning, not just the number.
 :::
 :::ar
-## الخطاف
-الأغلفة وطاقات الربط والأشعة السينية المميزة التي تحبها الكواشف.
+> [!فكرة] المستوى: intermediate · القسم الأول: الأساسيات والبنية. هذا الدرس حلقة في سلسلة: الوحدات، الرياضيات، ثم الذرة نفسها.
 
-> [!فكرة] المستوى: intermediate. أتقن هذا ويفتح الدرس التالي.
+## الأغلفة والربط
+ربط الغلاف K ينمو مع $Z^2$. طرد إلكترون K ينتج أشعة سينية مميزة بصمة العنصر.
 
-## الفكرة
-قانون موزلي يربط تردد الأشعة السينية بـ $Z^2$.
-
+## أوجر مقابل الأشعة
+الفراغ يمتلئ بأشعة سينية أو إلكترون أوجر؛ العناصر الخفيفة تفضل أوجر.
 ## مثال محلول
-طبق العلاقة أعلاه مع كتابة الوحدات في كل خطوة، وتحقق من حجم الجواب قبل الوثوق به.
+أشعة الموليبدنوم K-alpha طاقتها 17.5 keV تستعمل بالتصوير الطبي.
 
-> [!فخ] إسقاط الوحدات وسط الحساب هو الخسارة الأولى للعلامات في الأولمبياد.
+> [!فخ] الأشعة المميزة من الإلكترونات وغاما من النواة.
 
 ## تحقق بنفسك
-اذكر العلاقة الأساسية من ذاكرتك وحالة واحدة تفشل فيها.
+1. اذكر العلاقة الأساسية وعرف كل رمز مع وحدته.
+2. قدر الجواب قبل الحساب وقارن رتب الحجم.
+3. سم حالة امتحانية واحدة تكسب فيها هذه الفكرة علامات.
 
-> [!ذهب] تحدي: اشتق العلاقة، لا تكتف بتذكرها.
+> [!ذهب] تحدي: اشتقها أو ارسمها أو جد أين تنكسر. إجابات الذهب تظهر الاستدلال لا الرقم فقط.
 :::

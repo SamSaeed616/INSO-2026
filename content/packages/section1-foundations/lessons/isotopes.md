@@ -7,40 +7,48 @@ title:
   ar: النظائر وخريطة النكليدات
 ---
 :::en
-## The hook
-Same protons, different neutrons: the map where radioactivity lives.
+> [!IDEA] Level: beginner · Section 1: Foundations & Structure. This lesson is one link in a chain: units, maths, then the atom itself.
 
-> [!IDEA] Level: beginner. Master this and the next lesson opens.
+## Definitions
+Isotopes: same $Z$. Isobars: same $A$. Isotones: same $N$. Notation $^{A}_{Z}\text{X}$.
 
-## The idea
-Nuclide $^{A}_{Z}\text{X}$, $N=A-Z$.
+## Stability valley
+Light stable nuclei have $N\approx Z$; heavy ones need $N>Z$ to dilute proton repulsion. Off-valley means radioactive.
+
+![diagram](assets/nuclide-chart.svg)
 
 ## Worked example
-Apply the relation above with units written at every step; check the size of the answer before trusting it.
+Carbon-14: $Z=6$, $N=8$, neutron-rich, beta-minus decays to nitrogen-14.
 
-> [!TRAP] Dropping units mid-calculation is the number one mark-loser at INSO.
+> [!TRAP] Isotope vs nuclide: nuclide is the specific species.
 
 ## Check yourself
-State the key relation from memory and one situation where it fails.
+1. State the key relation and define every symbol with units.
+2. Estimate the answer before calculating; compare orders of magnitude.
+3. Name one exam situation where this idea earns marks.
 
-> [!GOLD] Challenge: derive the relation, do not just recall it.
+> [!GOLD] Challenge: derive it, graph it, or find where it breaks. Gold answers show the reasoning, not just the number.
 :::
 :::ar
-## الخطاف
-نفس البروتونات ونترونات مختلفة: الخريطة التي تسكنها المشعة.
+> [!فكرة] المستوى: beginner · القسم الأول: الأساسيات والبنية. هذا الدرس حلقة في سلسلة: الوحدات، الرياضيات، ثم الذرة نفسها.
 
-> [!فكرة] المستوى: beginner. أتقن هذا ويفتح الدرس التالي.
+## التعريفات
+النظائر نفس $Z$ والمتساوية الكتلة نفس $A$ والمتساوية النترونات نفس $N$.
 
-## الفكرة
-النكليد $^{A}_{Z}	ext{X}$ و$N=A-Z$.
+## وادي الاستقرار
+النوى الخفيفة المستقرة $N\approx Z$ والثقيلة تحتاج نترونات أكثر.
+
+![diagram](assets/nuclide-chart.svg)
 
 ## مثال محلول
-طبق العلاقة أعلاه مع كتابة الوحدات في كل خطوة، وتحقق من حجم الجواب قبل الوثوق به.
+كربون-14 غني بالنترونات ويتفكك بيتا ناقص إلى نترون-14.
 
-> [!فخ] إسقاط الوحدات وسط الحساب هو الخسارة الأولى للعلامات في الأولمبياد.
+> [!فخ] النظير مقابل النكليد: النكليد هو النوع المحدد.
 
 ## تحقق بنفسك
-اذكر العلاقة الأساسية من ذاكرتك وحالة واحدة تفشل فيها.
+1. اذكر العلاقة الأساسية وعرف كل رمز مع وحدته.
+2. قدر الجواب قبل الحساب وقارن رتب الحجم.
+3. سم حالة امتحانية واحدة تكسب فيها هذه الفكرة علامات.
 
-> [!ذهب] تحدي: اشتق العلاقة، لا تكتف بتذكرها.
+> [!ذهب] تحدي: اشتقها أو ارسمها أو جد أين تنكسر. إجابات الذهب تظهر الاستدلال لا الرقم فقط.
 :::

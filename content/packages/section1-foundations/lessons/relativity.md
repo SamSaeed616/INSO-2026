@@ -7,40 +7,42 @@ title:
   ar: أساسيات النسبية الخاصة
 ---
 :::en
-## The hook
-Mass is frozen energy; every decay calculation spends it.
+> [!IDEA] Level: advanced · Section 1: Foundations & Structure. This lesson is one link in a chain: units, maths, then the atom itself.
 
-> [!IDEA] Level: advanced. Master this and the next lesson opens.
+## Energy-momentum
+$E^2=(pc)^2+(mc^2)^2$. Electron rest energy 511 keV sets the pair-production threshold at 1.022 MeV.
 
-## The idea
-$E^2=(pc)^2+(mc^2)^2$, rest energy of electron $511\,\text{keV}$.
-
+## When Newtonian fails
+Above ~0.1c, $\frac12mv^2$ underestimates. Beta particles are routinely relativistic; alpha particles usually are not.
 ## Worked example
-Apply the relation above with units written at every step; check the size of the answer before trusting it.
+Electron at 0.9c: $\gamma=2.29$, kinetic $(\gamma-1)511\approx660$ keV.
 
-> [!TRAP] Dropping units mid-calculation is the number one mark-loser at INSO.
+> [!TRAP] Using total energy where kinetic is asked.
 
 ## Check yourself
-State the key relation from memory and one situation where it fails.
+1. State the key relation and define every symbol with units.
+2. Estimate the answer before calculating; compare orders of magnitude.
+3. Name one exam situation where this idea earns marks.
 
-> [!GOLD] Challenge: derive the relation, do not just recall it.
+> [!GOLD] Challenge: derive it, graph it, or find where it breaks. Gold answers show the reasoning, not just the number.
 :::
 :::ar
-## الخطاف
-الكتلة طاقة مجمدة، وكل حساب تفكك يصرف منها.
+> [!فكرة] المستوى: advanced · القسم الأول: الأساسيات والبنية. هذا الدرس حلقة في سلسلة: الوحدات، الرياضيات، ثم الذرة نفسها.
 
-> [!فكرة] المستوى: advanced. أتقن هذا ويفتح الدرس التالي.
+## الطاقة والزخم
+$E^2=(pc)^2+(mc^2)^2$ وطاقة سكون الإلكترون 511 keV تحدد عتبة إنتاج الزوج 1.022 MeV.
 
-## الفكرة
-$E^2=(pc)^2+(mc^2)^2$ وطاقة سكون الإلكترون $511\,	ext{keV}$.
-
+## متى تفشل نيوتن
+فوق 0.1c تقريبا تقلل صيغة نيوتن التقدير. جسيمات بيتا نسبية عادة.
 ## مثال محلول
-طبق العلاقة أعلاه مع كتابة الوحدات في كل خطوة، وتحقق من حجم الجواب قبل الوثوق به.
+إلكترون عند 0.9c: طاقته الحركية حوالي 660 keV.
 
-> [!فخ] إسقاط الوحدات وسط الحساب هو الخسارة الأولى للعلامات في الأولمبياد.
+> [!فخ] استعمال الطاقة الكلية حيث المطلوب الحركية.
 
 ## تحقق بنفسك
-اذكر العلاقة الأساسية من ذاكرتك وحالة واحدة تفشل فيها.
+1. اذكر العلاقة الأساسية وعرف كل رمز مع وحدته.
+2. قدر الجواب قبل الحساب وقارن رتب الحجم.
+3. سم حالة امتحانية واحدة تكسب فيها هذه الفكرة علامات.
 
-> [!ذهب] تحدي: اشتق العلاقة، لا تكتف بتذكرها.
+> [!ذهب] تحدي: اشتقها أو ارسمها أو جد أين تنكسر. إجابات الذهب تظهر الاستدلال لا الرقم فقط.
 :::

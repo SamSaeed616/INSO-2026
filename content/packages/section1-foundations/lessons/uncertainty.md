@@ -7,40 +7,42 @@ title:
   ar: الإحصاء وعدم اليقين
 ---
 :::en
-## The hook
-A measurement without uncertainty is an opinion. Counting obeys Poisson statistics.
+> [!IDEA] Level: intermediate · Section 1: Foundations & Structure. This lesson is one link in a chain: units, maths, then the atom itself.
 
-> [!IDEA] Level: intermediate. Master this and the next lesson opens.
+## Poisson counting
+Radioactive decay is random. $N$ counts carry $\sigma=\sqrt{N}$. Relative uncertainty $1/\sqrt{N}$: 100 counts = 10%, 10,000 counts = 1%.
 
-## The idea
-For $N$ counts, $\sigma=\sqrt{N}$; relative uncertainty $1/\sqrt{N}$.
-
+## Propagation
+Add relative uncertainties in quadrature for products/quotients; absolute for sums. Background subtraction adds variances, never subtracts them.
 ## Worked example
-Apply the relation above with units written at every step; check the size of the answer before trusting it.
+Gross 1250 counts, background 250: net 1000, $\sigma=\sqrt{1250+250}=39$, so $1000\pm39$.
 
-> [!TRAP] Dropping units mid-calculation is the number one mark-loser at INSO.
+> [!TRAP] Reporting 1000.0 counts: false precision loses practical marks.
 
 ## Check yourself
-State the key relation from memory and one situation where it fails.
+1. State the key relation and define every symbol with units.
+2. Estimate the answer before calculating; compare orders of magnitude.
+3. Name one exam situation where this idea earns marks.
 
-> [!GOLD] Challenge: derive the relation, do not just recall it.
+> [!GOLD] Challenge: derive it, graph it, or find where it breaks. Gold answers show the reasoning, not just the number.
 :::
 :::ar
-## الخطاف
-قياس بلا عدم يقين هو رأي. العد يخضع لإحصاء بواسون.
+> [!فكرة] المستوى: intermediate · القسم الأول: الأساسيات والبنية. هذا الدرس حلقة في سلسلة: الوحدات، الرياضيات، ثم الذرة نفسها.
 
-> [!فكرة] المستوى: intermediate. أتقن هذا ويفتح الدرس التالي.
+## عد بواسون
+التفكك عشوائي. $N$ عد يحمل $\sigma=\sqrt{N}$ وعدم يقين نسبي $1/\sqrt{N}$.
 
-## الفكرة
-لعدد $N$، $\sigma=\sqrt{N}$ وعدم اليقين النسبي $1/\sqrt{N}$.
-
+## انتشار الخطأ
+اجمع عدم اليقين النسبي تربيعيا للضرب والقسمة، والمطلق للجمع. طرح الخلفية يجمع التباينات.
 ## مثال محلول
-طبق العلاقة أعلاه مع كتابة الوحدات في كل خطوة، وتحقق من حجم الجواب قبل الوثوق به.
+إجمالي 1250 وخلفية 250: الصافي 1000 و$\sigma=39$ أي $1000\pm39$.
 
-> [!فخ] إسقاط الوحدات وسط الحساب هو الخسارة الأولى للعلامات في الأولمبياد.
+> [!فخ] كتابة 1000.0 عد: دقة زائفة تخسر علامات العملي.
 
 ## تحقق بنفسك
-اذكر العلاقة الأساسية من ذاكرتك وحالة واحدة تفشل فيها.
+1. اذكر العلاقة الأساسية وعرف كل رمز مع وحدته.
+2. قدر الجواب قبل الحساب وقارن رتب الحجم.
+3. سم حالة امتحانية واحدة تكسب فيها هذه الفكرة علامات.
 
-> [!ذهب] تحدي: اشتق العلاقة، لا تكتف بتذكرها.
+> [!ذهب] تحدي: اشتقها أو ارسمها أو جد أين تنكسر. إجابات الذهب تظهر الاستدلال لا الرقم فقط.
 :::
