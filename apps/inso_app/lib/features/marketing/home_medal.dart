@@ -225,3 +225,127 @@ class _WhySubscribe extends StatelessWidget {
     );
   }
 }
+
+class _Benefits extends StatelessWidget {
+  const _Benefits();
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context);
+    final items = <(IconData, String, String, String, String)>[
+      (
+        Icons.route_outlined,
+        'A path, not a pile of PDFs',
+        'مسار واضح، لا كومة ملفات',
+        'You always know what to study next, in the order the olympiad builds on itself.',
+        'تعرف دائماً ما الخطوة التالية، بالترتيب الذي يبني فيه الأولمبياد على نفسه.',
+      ),
+      (
+        Icons.science_outlined,
+        'Experiments before the real lab',
+        'تجارب قبل المختبر الحقيقي',
+        'Five virtual labs where you measure, fit, and defend your result with uncertainty.',
+        'خمسة مختبرات افتراضية تقيس فيها وتطابق وتدافع عن نتيجتك مع عدم اليقين.',
+      ),
+      (
+        Icons.timer_outlined,
+        'Exam pressure, practised weekly',
+        'ضغط الامتحان، تتدرب عليه أسبوعياً',
+        'Timed sets scored like the real thing, so the clock stops being the enemy.',
+        'مجموعات مؤقتة تصحح كالامتحان الحقيقي، حتى تتوقف الساعة عن كونها العدو.',
+      ),
+      (
+        Icons.psychology_outlined,
+        'Hints that teach, not answers',
+        'تلميحات تعلم، لا أجوبة جاهزة',
+        'Stuck? AI guidance asks the next right question until the idea clicks.',
+        'علقت؟ الإرشاد الذكي يسألك السؤال الصحيح التالي حتى تتضح الفكرة.',
+      ),
+      (
+        Icons.replay_circle_filled_outlined,
+        'Mistakes that come back fixed',
+        'أخطاء تعود إليك مصلحة',
+        'Every error is scheduled for review until you solve it cold, without help.',
+        'كل خطأ يجدول للمراجعة حتى تحله وحدك، دون مساعدة.',
+      ),
+      (
+        Icons.emoji_events_outlined,
+        'Built by a medalist, for gold',
+        'بناها حائز على ميدالية، من أجل الذهب',
+        'The training system of a 2025 INSO bronze medalist, aimed at your highest medal.',
+        'نظام تدريب حائز على برونزية أولمبياد 2025، موجه نحو أعلى ميدالية لك.',
+      ),
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 24,
+      children: [
+        Text(
+          tr(
+            context,
+            'What you get when you create your account',
+            'ماذا تحصل عليه عندما تنشئ حسابك',
+          ),
+          style: t.textTheme.headlineMedium,
+        ),
+        Text(
+          tr(
+            context,
+            'Not promises on a poster. A working system: lessons that explain, labs that measure, exams that pressure, and review that repairs.',
+            'ليست وعوداً على ملصق. نظام يعمل فعلاً: دروس تشرح، ومختبرات تقيس، وامتحانات تضغط، ومراجعة تصلح.',
+          ),
+          style: t.textTheme.bodyLarge?.copyWith(height: 1.65),
+        ),
+        LayoutBuilder(
+          builder: (context, c) {
+            final columns = c.maxWidth >= 980
+                ? 3
+                : c.maxWidth >= 620
+                ? 2
+                : 1;
+            return Wrap(
+              spacing: 16,
+              runSpacing: 16,
+              children: [
+                for (final item in items)
+                  SizedBox(
+                    width: (c.maxWidth - 16 * (columns - 1)) / columns,
+                    child: Card(
+                      margin: EdgeInsets.zero,
+                      child: Padding(
+                        padding: const EdgeInsetsDirectional.all(22),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          spacing: 12,
+                          children: [
+                            CircleAvatar(
+                              radius: 24,
+                              backgroundColor: t.colorScheme.primaryContainer,
+                              child: Icon(
+                                item.$1,
+                                color: t.colorScheme.onPrimaryContainer,
+                              ),
+                            ),
+                            Text(
+                              tr(context, item.$2, item.$3),
+                              style: t.textTheme.titleLarge,
+                            ),
+                            Text(
+                              tr(context, item.$4, item.$5),
+                              style: t.textTheme.bodyLarge?.copyWith(
+                                height: 1.6,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            );
+          },
+        ),
+      ],
+    );
+  }
+}

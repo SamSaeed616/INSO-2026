@@ -119,6 +119,7 @@ class _HomePageState extends State<HomePage> {
             ),
           ),
         ),
+        const _Contain(child: Reveal(child: _Benefits())),
         const _Contain(
           child: Reveal(child: SectionBand(child: _Curriculum())),
         ),
