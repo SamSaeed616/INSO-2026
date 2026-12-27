@@ -507,7 +507,7 @@ class _AuthFormState extends ConsumerState<_AuthForm> {
                       controller: _email,
                       enabled: !_busy,
                       autofillHints: _mode == _Mode.login
-                          ? const [AutofillHints.username, AutofillHints.email]
+                          ? const [AutofillHints.username]
                           : const [AutofillHints.email],
                       keyboardType: TextInputType.emailAddress,
                       textDirection: TextDirection.ltr,
