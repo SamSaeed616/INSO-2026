@@ -248,7 +248,7 @@ class MiniLab extends ConsumerWidget {
               ),
               if (s.fit case final f?)
                 Text(
-                  'μ = ${f.mu.toStringAsFixed(3)} ± ${f.sigmaMu.toStringAsFixed(3)} cm⁻¹  •  HVL = ${f.hvl?.toStringAsFixed(2) ?? '—'} cm  •  R² = ${f.rSquared.toStringAsFixed(3)}',
+                  'μ = ${f.mu.toStringAsPrecision(3)} ± ${f.sigmaMu.toStringAsPrecision(2)} cm⁻¹  •  HVL = ${f.hvl?.toStringAsPrecision(3) ?? '—'} cm  •  R² = ${f.rSquared.toStringAsFixed(3)}',
                   style: mono,
                   textDirection: TextDirection.ltr,
                 )

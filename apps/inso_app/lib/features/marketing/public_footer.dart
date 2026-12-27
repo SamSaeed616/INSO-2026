@@ -4,9 +4,6 @@ class _PublicFooter extends ConsumerWidget {
   const _PublicFooter();
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final h = ref.watch(publicHealth);
-    final up = h.valueOrNull?['database'] == true;
-    final latency = h.valueOrNull?['latencyMs'];
     final theme = Theme.of(context);
     final sections = [
       (
@@ -63,40 +60,10 @@ class _PublicFooter extends ConsumerWidget {
                     Text(
                       tr(
                         context,
-                        'Created by a bronze medalist at last year’s International Nuclear Science Olympiad. An independent preparation platform, not an official INSO programme.',
-                        'من إعداد حائز على برونزية أولمبياد العلوم النووية الدولي في العام الماضي. منصة تحضير مستقلة، وليست برنامجا رسميا تابعا للأولمبياد.',
+                        'Created by a bronze medalist at the 2025 International Nuclear Science Olympiad. An independent preparation platform, not an official INSO programme.',
+                        'من إعداد حائز على برونزية أولمبياد العلوم النووية الدولي عام 2025. منصة تحضير مستقلة، وليست برنامجا رسميا تابعا للأولمبياد.',
                       ),
                       style: theme.textTheme.bodySmall,
-                    ),
-                    const SizedBox(height: 10),
-                    Row(
-                      children: [
-                        Icon(
-                          Icons.circle,
-                          size: 9,
-                          color: up
-                              ? const Color(0xff059669)
-                              : theme.colorScheme.outline,
-                        ),
-                        const SizedBox(width: 7),
-                        Flexible(
-                          child: Text(
-                            h.isLoading
-                                ? tr(
-                                    context,
-                                    'Checking status…',
-                                    'جار التحقق…',
-                                  )
-                                : up
-                                ? '${tr(context, 'API online', 'الخادم متاح')}${latency is num ? ' · $latency ms' : ''}'
-                                : tr(
-                                    context,
-                                    'API unavailable',
-                                    'الخادم غير متاح',
-                                  ),
-                          ),
-                        ),
-                      ],
                     ),
                   ],
                 ),

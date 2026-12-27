@@ -80,6 +80,7 @@ class _AuthFormState extends ConsumerState<_AuthForm> {
   final _current = TextEditingController();
   final _confirm = TextEditingController();
   bool _busy = false;
+  bool _submitted = false;
   bool _done = false;
   bool _capsLock = false;
   DateTime? _retryUntil;
@@ -256,6 +257,7 @@ class _AuthFormState extends ConsumerState<_AuthForm> {
         _badLink ||
         _retrySeconds > 0 ||
         !_form.currentState!.validate()) {
+      setState(() => _submitted = true);
       return;
     }
     final controller = ref.read(authProvider.notifier);
@@ -373,7 +375,9 @@ class _AuthFormState extends ConsumerState<_AuthForm> {
         onDisposeAction: AutofillContextAction.cancel,
         child: Form(
           key: _form,
-          autovalidateMode: AutovalidateMode.disabled,
+          autovalidateMode: _submitted
+              ? AutovalidateMode.onUserInteraction
+              : AutovalidateMode.disabled,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -712,6 +716,24 @@ class _PasswordFieldState extends State<_PasswordField> {
   bool _focused = false;
 
   @override
+  void initState() {
+    super.initState();
+    // Password managers fill the controller from outside the widget;
+    // repaint so a filled field never still looks empty.
+    widget.controller.addListener(_repaint);
+  }
+
+  @override
+  void dispose() {
+    widget.controller.removeListener(_repaint);
+    super.dispose();
+  }
+
+  void _repaint() {
+    if (mounted) setState(() {});
+  }
+
+  @override
   Widget build(BuildContext context) => Focus(
     onFocusChange: (focused) => setState(() => _focused = focused),
     child: TextFormField(
@@ -731,7 +753,11 @@ class _PasswordFieldState extends State<_PasswordField> {
       onFieldSubmitted: widget.submit == null ? null : (_) => widget.submit!(),
       decoration: InputDecoration(
         labelText: widget.label,
-        prefixIcon: const Icon(Icons.lock_outline_rounded),
+        prefixIcon: Icon(
+          widget.controller.text.isEmpty
+              ? Icons.lock_outline_rounded
+              : Icons.lock_rounded,
+        ),
         helperText: _focused && widget.showCaps
             ? tr(context, 'Caps Lock is on.', 'مفتاح Caps Lock مفعّل.')
             : null,

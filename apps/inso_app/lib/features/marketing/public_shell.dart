@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import '../../core/config/app_config.dart';
 import '../../core/l10n/locale.dart';
 import '../../core/widgets/science_background.dart';
-import 'public_data.dart';
 import 'site_config.dart';
 
 part 'public_footer.dart';
